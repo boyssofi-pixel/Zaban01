@@ -61,6 +61,16 @@ fun ReaderPlayerScreen(
     val coroutineScope = rememberCoroutineScope()
     val downloadManager = remember { AudioDownloadManager(context) }
 
+    // Dynamic lesson details from per-lesson JSON file
+    val lessonDetails = remember(chapter.id) {
+        downloadManager.getChapterDetails(chapter.id, chapter.assetAudioPath)
+    }
+
+    val displayTitle = lessonDetails?.title ?: chapter.title
+    val displayTitlePersian = lessonDetails?.titlePersian ?: chapter.titlePersian
+    val displayContent = lessonDetails?.content ?: chapter.content
+    val displayContentPersian = lessonDetails?.contentPersian ?: chapter.contentPersian
+
     // Download & File State
     var downloadedFile by remember { mutableStateOf<File?>(downloadManager.getLocalAudioFile(chapter.id)) }
     var isDownloading by remember { mutableStateOf(false) }
@@ -89,8 +99,8 @@ fun ReaderPlayerScreen(
     var isPersianTranslationVisible by remember { mutableStateOf(true) }
 
     // Sentences splitting for interactive synchronization
-    val sentences = remember(chapter.content) {
-        chapter.content.split(Regex("(?<=[.?!])\\s+")).filter { it.isNotBlank() }
+    val sentences = remember(displayContent) {
+        displayContent.split(Regex("(?<=[.?!])\\s+")).filter { it.isNotBlank() }
     }
 
     // Active sentence index based on progress
@@ -214,7 +224,7 @@ fun ReaderPlayerScreen(
                 title = {
                     Column {
                         Text(
-                            text = chapter.title,
+                            text = displayTitle,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1
@@ -342,9 +352,11 @@ fun ReaderPlayerScreen(
                                     onClick = {
                                         isDownloading = true
                                         coroutineScope.launch {
-                                            val result = downloadManager.downloadChapterAudio(
+                                            val jsonUrl = chapter.audioUrl.replace(".mp3", ".json")
+                                            val result = downloadManager.downloadChapterAudioAndText(
                                                 chapterId = chapter.id,
                                                 audioUrl = chapter.audioUrl,
+                                                jsonUrl = jsonUrl,
                                                 onProgress = { downloadProgress = it }
                                             )
                                             isDownloading = false
@@ -612,14 +624,14 @@ fun ReaderPlayerScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = chapter.title,
+                        text = displayTitle,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = chapter.titlePersian,
+                        text = displayTitlePersian,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.primary
@@ -631,7 +643,7 @@ fun ReaderPlayerScreen(
 
             // Persian Translation Card (if enabled)
             AnimatedVisibility(visible = isPersianTranslationVisible) {
-                if (chapter.contentPersian.isNotBlank()) {
+                if (displayContentPersian.isNotBlank()) {
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -658,7 +670,7 @@ fun ReaderPlayerScreen(
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = chapter.contentPersian,
+                                text = displayContentPersian,
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 lineHeight = 24.sp

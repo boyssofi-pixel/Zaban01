@@ -208,7 +208,7 @@ fun BookDetailScreen(
                         color = MaterialTheme.colorScheme.secondaryContainer
                     ) {
                         Text(
-                            text = "امکان دانلود و پخش آفلاین",
+                            text = "امکان دانلود متن و صوت آفلاین",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -318,7 +318,7 @@ fun ChapterItem(
                                     )
                                     Spacer(modifier = Modifier.width(3.dp))
                                     Text(
-                                        text = "آماده پخش آفلاین",
+                                        text = "متن و صوت آماده آفلاین",
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -342,7 +342,7 @@ fun ChapterItem(
                                     )
                                     Spacer(modifier = Modifier.width(3.dp))
                                     Text(
-                                        text = "پخش آنلاین / آماده دانلود",
+                                        text = "آماده دانلود متن و صوت",
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onTertiaryContainer
@@ -367,15 +367,17 @@ fun ChapterItem(
                         onClick = {
                             isDownloading = true
                             coroutineScope.launch {
-                                val result = downloadManager.downloadChapterAudio(
+                                val jsonUrl = chapter.audioUrl.replace(".mp3", ".json")
+                                val result = downloadManager.downloadChapterAudioAndText(
                                     chapterId = chapter.id,
                                     audioUrl = chapter.audioUrl,
+                                    jsonUrl = jsonUrl,
                                     onProgress = { downloadProgress = it }
                                 )
                                 isDownloading = false
                                 if (result.isSuccess) {
                                     isDownloaded = true
-                                    Toast.makeText(context, "دانلود ${chapter.titlePersian} با موفقیت انجام شد 🎉", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "دانلود متن و صوت ${chapter.titlePersian} با موفقیت انجام شد 🎉", Toast.LENGTH_SHORT).show()
                                 } else {
                                     Toast.makeText(context, "خطا در دانلود: ${result.exceptionOrNull()?.message}", Toast.LENGTH_SHORT).show()
                                 }
@@ -426,7 +428,7 @@ fun ChapterItem(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "در حال دانلود: ${(downloadProgress * 100).toInt()}%",
+                    text = "در حال دانلود متن و صوت: ${(downloadProgress * 100).toInt()}%",
                     fontSize = 10.sp,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
