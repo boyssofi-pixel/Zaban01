@@ -11,223 +11,223 @@
     "chapters": [
       {
         "id": "tr_1_06",
-        "title": "Lesson 1 - Part 1: Introductions & Personal Info",
-        "titlePersian": "درس اول - بخش ۱: معرفی خود و اطلاعات شخصی",
-        "content": "Hello! What is your name? My name is Sarah. Where are you from, Sarah? I am from London, in England. What is your address and phone number? My address is 12 Park Road, and my phone number is 07700 900123. Thank you very much! You are welcome.",
-        "contentPersian": "سلام! اسم شما چیست؟ اسم من ساراست. اهل کجا هستید سارا؟ من اهل لندن در انگلستان هستم. آدرس و شماره تلفن شما چیست؟ آدرس من خیابان پارک شماره ۱۲ است و شماره تلفنم ۰۷۷۰۰۹۰۰۱۲۳ است. بسیار متشکرم! خواهش می‌کنم.",
+        "title": "Track 06 - Lesson 1: Hello & Introductions",
+        "titlePersian": "بخش ۶ - درس اول: سلام و احوالپرسی",
+        "content": "English for Life. Beginner. Student's Book. Tom Hutchinson. Oxford University Press. Lesson 1. Hello. Page 4. Exercise 1. Listening.\n\n- Hello. I'm Sarah.\n- Hello. I'm David.",
+        "contentPersian": "انگلیسی برای زندگی. سطح مبتدی. کتاب دانش‌آموز. تام هاچینسون. انتشارات دانشگاه آکسفورد. درس ۱. سلام. صفحه ۴. تمرین ۱. گوش دادن.\n\n- سلام. من سارا هستم.\n- سلام. من دیوید هستم.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_06.mp3",
         "assetAudioPath": null,
-        "audioDuration": "1:15"
+        "audioDuration": "0:35"
       },
       {
         "id": "tr_1_22",
-        "title": "Lesson 1 - Part 2: Numbers, Age & Identity",
-        "titlePersian": "درس اول - بخش ۲: اعداد، سن و شناسایی",
-        "content": "How old are you, David? I am twenty-five years old. And what is your passport number? My passport number is 987654. Is this your first time in the city? Yes, it is my first visit here.",
-        "contentPersian": "دیوید چند سال داری؟ من بیست و پنج سال دارم. و شماره پاسپورت شما چیست؟ شماره پاسپورت من ۹۸۷۶۵۴ است. آیا این اولین بار است که در این شهر هستید؟ بله، این اولین بازدید من است.",
+        "title": "Track 22 - Lesson 1: Numbers 0 to 10",
+        "titlePersian": "بخش ۲۲ - درس اول: اعداد ۰ تا ۱۰",
+        "content": "Lesson 1. Page 5. Exercise 4. Numbers 0 to 10.\n\nZero, one, two, three, four, five, six, seven, eight, nine, ten.",
+        "contentPersian": "درس ۱. صفحه ۵. تمرین ۴. اعداد ۰ تا ۱۰.\n\nصفر، یک، دو، سه، چهار، پنج، شش، هفت، هشت، نه، ده.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_22.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:45"
+        "audioDuration": "0:30"
       },
       {
         "id": "tr_1_34",
-        "title": "Lesson 1 - Part 3: Days of the Week & Schedule",
-        "titlePersian": "درس اول - بخش ۳: روزهای هفته و زمان‌بندی",
-        "content": "What day is it today? Today is Monday. Are you free on Wednesday evening? Yes, I am free after six o'clock. Great, let us meet for dinner then!",
-        "contentPersian": "امروز چه روزی است؟ امروز دوشنبه است. آیا چهارشنبه شب وقت دارید؟ بله، بعد از ساعت شش وقتم آزاد است. عالی است، پس بیایید برای شام همدیگر را ببینیم!",
+        "title": "Track 34 - Lesson 1: Days of the Week",
+        "titlePersian": "بخش ۳۴ - درس اول: روزهای هفته",
+        "content": "Lesson 1. Page 6. Exercise 1. Days of the week.\n\nMonday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+        "contentPersian": "درس ۱. صفحه ۶. تمرین ۱. روزهای هفته.\n\nدوشنبه، سه‌شنبه، چهارشنبه، پنج‌شنبه، جمعه، شنبه، یک‌شنبه.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_34.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:50"
+        "audioDuration": "0:32"
       },
       {
         "id": "tr_1_47",
-        "title": "Lesson 1 - Part 4: Family & Relatives",
-        "titlePersian": "درس اول - بخش ۴: اعضای خانواده و بستگان",
-        "content": "Do you have a big family? Yes, I have two brothers and one sister. Where do your parents live? My parents live in a quiet house near the park.",
-        "contentPersian": "آیا خانواده بزرگی داری؟ بله، من دو برادر و یک خواهر دارم. پدر و مادرت کجا زندگی می‌کنند؟ پدر و مادرم در یک خانه آرام نزدیک پارک زندگی می‌کنند.",
+        "title": "Track 47 - Lesson 1: Personal Questions & Countries",
+        "titlePersian": "بخش ۴۷ - درس اول: سوالات شخصی و کشورها",
+        "content": "Lesson 1. Page 7. Exercise 2.\n\n- What's your name?\n- My name's Sarah.\n- Where are you from?\n- I'm from England.",
+        "contentPersian": "درس ۱. صفحه ۷. تمرین ۲.\n\n- اسم شما چیست؟\n- اسم من سارا است.\n- شما اهل کجا هستید؟\n- من اهل انگلستان هستم.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_47.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:25"
+      },
+      {
+        "id": "tr_1_52",
+        "title": "Track 52 - Lesson 1: At the Café - Ordering Coffee",
+        "titlePersian": "بخش ۵۲ - درس اول: در کافه - سفارش قهوه",
+        "content": "Lesson 1. Page 8. Exercise 1. At the Café.\n\n- Hello. Can I help you?\n- A cup of coffee, please.\n- Here you are.\n- Thank you.",
+        "contentPersian": "درس ۱. صفحه ۸. تمرین ۱. در کافه.\n\n- سلام. چطور می‌توانم کمکتان کنم؟\n- یک فنجان قهوه، لطفا.\n- بفرمایید.\n- متشکرم.",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_52.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:28"
+      },
+      {
+        "id": "tr_1_53",
+        "title": "Track 53 - Lesson 1: Prices & Ordering Drinks",
+        "titlePersian": "بخش ۵۳ - درس اول: قیمت‌ها و سفارش نوشیدنی",
+        "content": "Lesson 1. Page 8. Exercise 3. Prices.\n\n- How much is a cup of tea?\n- One pound fifty, please.\n- Here you are.\n- Thank you.",
+        "contentPersian": "درس ۱. صفحه ۸. تمرین ۳. قیمت‌ها.\n\n- قیمت یک فنجان چای چقدر است؟\n- یک پوند و پنجاه پنس، لطفا.\n- بفرمایید.\n- متشکرم.",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_53.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:26"
+      },
+      {
+        "id": "tr_1_64",
+        "title": "Track 64 - Lesson 1: Alphabet & Spelling Names",
+        "titlePersian": "بخش ۶۴ - درس اول: الفبا و هجی کردن اسامی",
+        "content": "Lesson 1. Page 9. Exercise 1. The Alphabet.\n\nA, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.\n\n- How do you spell your name?\n- S-A-R-A-H.",
+        "contentPersian": "درس ۱. صفحه ۹. تمرین ۱. حروف الفبا.\n\nحروف الفبای انگلیسی A تا Z.\n\n- اسمتان را چطور هجی می‌کنید؟\n- اس-آ-آر-آ-اچ (S-A-R-A-H).",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_64.mp3",
         "assetAudioPath": null,
         "audioDuration": "0:40"
       },
       {
-        "id": "tr_1_52",
-        "title": "Lesson 1 - Part 5: At the Café & Ordering Drinks",
-        "titlePersian": "درس اول - بخش ۵: سفارش قهوه و ساندویچ در کافه",
-        "content": "Good morning. Can I help you? Yes, please. Can I have a cup of coffee and a cheese sandwich? Sure. Would you like anything else with that? No, thank you. How much is that altogether? That is four pounds and fifty pence, please. Here you go. Have a nice day!",
-        "contentPersian": "صبح بخیر. چطور می‌توانم کمکتان کنم؟ بله لطفا. می‌توانم یک فنجان قهوه و یک ساندویچ پنیر داشته باشم؟ حتماً. آیا چیز دیگری همراه آن می‌خواهید؟ خیر ممنون. کلاً چقدر می‌شود؟ می‌شود چهار پوند و پنجاه پنس، لطفا. بفرمایید. روز خوبی داشته باشید!",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_52.mp3",
+        "id": "tr_1_65",
+        "title": "Track 65 - Lesson 1: Spelling Practice",
+        "titlePersian": "بخش ۶۵ - درس اول: تمرین هجی کلمات",
+        "content": "Lesson 1. Page 9. Exercise 3. Spelling practice.\n\n- Can you spell your surname, please?\n- Yes, H-U-T-C-H-I-N-S-O-N.\n- Thank you.",
+        "contentPersian": "درس ۱. صفحه ۹. تمرین ۳. تمرین هجی کلمات.\n\n- می‌توانید نام خانوادگی خود را هجی کنید؟\n- بله، H-U-T-C-H-I-N-S-O-N.\n- متشکرم.",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_65.mp3",
         "assetAudioPath": null,
-        "audioDuration": "1:06"
+        "audioDuration": "0:35"
       },
       {
-        "id": "tr_1_53",
-        "title": "Lesson 1 - Part 6: Ordering Snacks & Payment",
-        "titlePersian": "درس اول - بخش ۶: سفارش میان‌وعده و پرداخت",
-        "content": "Would you like a croissant or a slice of cake with your tea? I would love a croissant, please. Is service included? Yes, service is included in the bill. Thank you, keep the change!",
-        "contentPersian": "آیا میل دارید با چای‌تان کرواسان یا یک اسلایس کیک میل کنید؟ یک کرواسان عالی است، لطفا. آیا انعام حساب شده است؟ بله، هزینه خدمات روی صورتحساب محاسبه شده. متشکرم، بقیش مال خودتون!",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_53.mp3",
+        "id": "tr_1_66",
+        "title": "Track 66 - Lesson 1: Listening & Checking Names",
+        "titlePersian": "بخش ۶۶ - درس اول: چک کردن اسامی و تلفظ",
+        "content": "Lesson 1. Page 10. Exercise 1.\n\n- Hello, I'm Mark Johnson.\n- Nice to meet you, Mark.\n- What's your phone number?\n- It's 07890 123456.",
+        "contentPersian": "درس ۱. صفحه ۱۰. تمرین ۱.\n\n- سلام، من مارک جانسون هستم.\n- از دیدنتان خوشوقتم مارک.\n- شماره تلفنتان چیست؟\n- ۰۷۸۹۰۱۲۳۴۵۶ است.",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_66.mp3",
         "assetAudioPath": null,
         "audioDuration": "0:38"
       },
       {
-        "id": "tr_1_64",
-        "title": "Lesson 1 - Part 7: Expressing Likes & Dislikes",
-        "titlePersian": "درس اول - بخش ۷: بیان علاقمندی‌ها و بیزاری‌ها",
-        "content": "What kind of food do you like? I really enjoy Italian food, especially pizza and pasta. Do you like spicy food? Not really, I prefer mild flavours.",
-        "contentPersian": "چه نوع غذایی دوست داری؟ من واقعاً از غذای ایتالیایی، به خصوص پیتزا و پاستا لذت می‌برم. آیا غذای تند دوست داری؟ راستش نه، طعم‌های ملایم را ترجیح می‌دهم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_64.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:42"
-      },
-      {
-        "id": "tr_1_65",
-        "title": "Lesson 1 - Part 8: Hobbies & Sports Activities",
-        "titlePersian": "درس اول - بخش ۸: سرگرمی‌ها و فعالیت‌های ورزشی",
-        "content": "What do you like doing in your free time? I love playing tennis and going swimming. How often do you practice? I practice twice a week with my couch.",
-        "contentPersian": "در اوقات فراغتت چه کاری دوست داری انجام بدی؟ من عاشق تنیس بازی کردن و شنا رفتن هستم. هر چند وقت یکبار تمرین می‌کنی؟ من هفته‌ای دو بار با مربی‌ام تمرین می‌کنم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_65.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:48"
-      },
-      {
-        "id": "tr_1_66",
-        "title": "Lesson 1 - Part 9: Music, Movies & Entertainment",
-        "titlePersian": "درس اول - بخش ۹: موسیقی، فیلم و سرگرمی",
-        "content": "What style of music do you listen to? I listen to acoustic pop and classical music. Do you watch cinema movies often? Yes, I go to the cinema every Friday night.",
-        "contentPersian": "به چه سبکی از موسیقی گوش می‌دهی؟ من به پاپ آکوستیک و موسیقی کلاسیک گوش می‌دهم. آیا زیاد به سینما می‌روی؟ بله، من هر جمعه شب به سینما می‌روم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_66.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:44"
-      },
-      {
         "id": "tr_1_69",
-        "title": "Lesson 1 - Part 10: Daily Routine & Time Schedule",
-        "titlePersian": "درس اول - بخش ۱۰: برنامه کاری و روتین روزانه",
-        "content": "What time do you wake up every morning? I wake up at six thirty, prepare breakfast, and leave the house at seven forty-five.",
-        "contentPersian": "هر روز صبح چه ساعتی بیدار می‌شوی؟ من ساعت شش و سی دقیقه بیدار می‌شوم، صبحانه را آماده می‌کنم و ساعت هفت و چهل و پنج دقیقه از خانه بیرون می‌روم.",
+        "title": "Track 69 - Lesson 1: Everyday Objects",
+        "titlePersian": "بخش ۶۹ - درس اول: اشیاء روزمره",
+        "content": "Lesson 1. Page 11. Exercise 2. Everyday Objects.\n\na book, a pen, a phone, a bag, a key, a laptop, an umbrella.",
+        "contentPersian": "درس ۱. صفحه ۱۱. تمرین ۲. اشیاء روزمره.\n\nیک کتاب، یک قلم، یک تلفن، یک کیف، یک کلید، یک لپ‌تاپ، یک چتر.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_69.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:52"
+        "audioDuration": "0:30"
       },
       {
         "id": "tr_1_76",
-        "title": "Lesson 1 - Part 11: Places in Town & Locations",
-        "titlePersian": "درس اول - بخش ۱۱: اماکن شهری و موقعیت مکانی",
-        "content": "Where is the main library? It is located next to the central museum and across from the city hall. Is there a car park nearby? Yes, there is a underground car park behind the building.",
-        "contentPersian": "کتابخانه اصلی کجاست؟ کنار موزه مرکزی و روبروی شهرداری قرار دارد. آیا پارکینگ ماشین در این نزدیکی هست؟ بله، یک پارکینگ طبقاتی زیرزمینی پشت ساختمان قرار دارد.",
+        "title": "Track 76 - Lesson 1: Plural Nouns",
+        "titlePersian": "بخش ۷۶ - درس اول: اسم‌های جمع",
+        "content": "Lesson 1. Page 12. Exercise 1. Plural Nouns.\n\none book -> two books\none pen -> three pens\none key -> four keys",
+        "contentPersian": "درس ۱. صفحه ۱۲. تمرین ۱. اسم‌های جمع.\n\nیک کتاب -> دو کتاب\nیک قلم -> سه قلم\nیک کلید -> چهار کلید",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_76.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:46"
+        "audioDuration": "0:28"
       },
       {
         "id": "tr_1_79",
-        "title": "Lesson 1 - Part 12: Asking for Directions in Town",
-        "titlePersian": "درس اول - بخش ۱۲: پرسیدن آدرس و مسیریابی در شهر",
-        "content": "Excuse me, where is the supermarket? It is straight ahead, next to the bank and opposite the train station. Thank you very much for your help! You are welcome. Have a good day!",
-        "contentPersian": "ببخشید، سوپرمارکت کجاست؟ مستقیم روبرو است، کنار بانک و روبروی ایستگاه قطار. بسیار از کمکتان متشکرم! خواهش می‌کنم. روز خوبی داشته باشید!",
+        "title": "Track 79 - Lesson 1: Classroom Language",
+        "titlePersian": "بخش ۷۹ - درس اول: جملات پرکاربرد کلاس درس",
+        "content": "Lesson 1. Page 13. Exercise 1. Classroom Language.\n\n- Open your books, please.\n- Close your books.\n- Listen and repeat.\n- Look at page four.",
+        "contentPersian": "درس ۱. صفحه ۱۳. تمرین ۱. اصطلاحات کلاس درس.\n\n- لطفاً کتاب‌هایتان را باز کنید.\n- کتاب‌هایتان را ببندید.\n- گوش دهید و تکرار کنید.\n- به صفحه چهار نگاه کنید.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_79.mp3",
         "assetAudioPath": null,
         "audioDuration": "0:24"
       },
       {
         "id": "tr_1_81",
-        "title": "Lesson 1 - Part 13: Transport & Travel Options",
-        "titlePersian": "درس اول - بخش ۱۳: حمل و نقل و گزینه‌های سفر",
-        "content": "How do you commute to work every day? I usually take the underground train, but sometimes I ride my bicycle when the weather is warm.",
-        "contentPersian": "هر روز چطور به سر کار رفت و آمد می‌کنی؟ من معمولاً با قطار شهری می‌روم، اما گاهی اوقات وقتی هوا گرم است دوچرخه‌سواری می‌کنم.",
+        "title": "Track 81 - Lesson 1: Classroom Questions",
+        "titlePersian": "بخش ۸۱ - درس اول: سوالات کلاس درس",
+        "content": "Lesson 1. Page 13. Exercise 3.\n\n- Sorry, can you repeat that, please?\n- What does this word mean?\n- How do you say this in English?",
+        "contentPersian": "درس ۱. صفحه ۱۳. تمرین ۳.\n\n- ببخشید، می‌توانید تکرار کنید؟\n- معنی این کلمه چیست؟\n- این را به انگلیسی چطور می‌گویند؟",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_81.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:36"
+        "audioDuration": "0:26"
       },
       {
         "id": "tr_1_83",
-        "title": "Lesson 1 - Part 14: Weather & Seasons Dialogue",
-        "titlePersian": "درس اول - بخش ۱۴: آب و هوا و گفتگو درباره فصل‌ها",
-        "content": "What is the weather forecast for tomorrow? It is going to be sunny and warm in the morning, with a light rain shower in the afternoon.",
-        "contentPersian": "پیش‌بینی آب و هوا برای فردا چیست؟ صبح آفتابی و گرم خواهد بود، و بعد از ظهر احتمال بارندگی ملایم وجود دارد.",
+        "title": "Track 83 - Lesson 1: Pronunciation & Sounds",
+        "titlePersian": "بخش ۸۳ - درس اول: تلفظ و صداهای انگلیسی",
+        "content": "Lesson 1. Page 14. Exercise 1. Pronunciation.\n\nListen to the sounds: /h/ hello, /s/ Sarah, /m/ my name.",
+        "contentPersian": "درس ۱. صفحه ۱۴. تمرین ۱. تلفظ.\n\nبه صداها گوش دهید: /h/ در سلام، /s/ در سارا، /m/ در اسمی.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_83.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:34"
+        "audioDuration": "0:25"
       },
       {
         "id": "tr_2_04",
-        "title": "Lesson 1 - Part 15: Jobs, Professions & Workplace",
-        "titlePersian": "درس اول - بخش ۱۵: مشاغل، حرفه‌ها و محل کار",
-        "content": "What line of work are you in? I work as a graphic designer for an international advertising agency. Do you enjoy your work? Yes, I love creative project challenges.",
-        "contentPersian": "در چه زمینه‌ای مشغول به کار هستید؟ من به عنوان طراح گرافیک در یک شرکت تبلیغاتی بین‌المللی کار می‌کنم. آیا از کارت لذت می‌بری؟ بله، من عاشق چالش‌های پروژه‌های خلاقانه هستم.",
+        "title": "Track 04 - Lesson 1: Countries & Nationalities",
+        "titlePersian": "بخش ۰۴ - درس اول: کشورها و ملیت‌ها",
+        "content": "Lesson 1. Page 15. Exercise 1. Countries.\n\nEngland, Spain, Italy, Brazil, Japan, China, Russia, Germany.",
+        "contentPersian": "درس ۱. صفحه ۱۵. تمرین ۱. کشورها.\n\nانگلستان، اسپانیا، ایتالیا، برزیل، ژاپن، چین، روسیه، آلمان.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_04.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:42"
+        "audioDuration": "0:30"
       },
       {
         "id": "tr_2_06",
-        "title": "Lesson 1 - Part 16: Work Routine & Daily Schedule",
-        "titlePersian": "درس اول - بخش ۱۶: برنامه کار روزانه و ساعت کاری",
-        "content": "What time do you usually get up in the morning? I get up at seven o'clock, have breakfast with my family, and go to work at eight. When do you finish work? I finish work at five in the afternoon and go home. That is a nice daily schedule!",
-        "contentPersian": "معمولاً صبح‌ها چه ساعتی بیدار می‌شوید؟ من ساعت هفت بیدار می‌شوم، با خانواده‌ام صبحانه می‌خورم و ساعت هشت به سر کار می‌روم. چه زمانی کارتان تمام می‌شود؟ ساعت پنج بعد از ظهر کارم تمام می‌شود و به خانه می‌روم. برنامه روزانه خوبی است!",
+        "title": "Track 06 - Lesson 1: Where are you from?",
+        "titlePersian": "بخش ۰۶ - درس اول: اهل کجا هستید؟",
+        "content": "Lesson 1. Page 15. Exercise 3.\n\n- Where are you from?\n- I'm from Milan, in Italy.\n- Where is he from?\n- He's from Tokyo, in Japan.",
+        "contentPersian": "درس ۱. صفحه ۱۵. تمرین ۳.\n\n- شما اهل کجا هستید؟\n- من اهل میلان در ایتالیا هستم.\n- او اهل کجا است؟\n- او اهل توکیو در ژاپن است.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_06.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:33"
+        "audioDuration": "0:28"
       },
       {
         "id": "tr_2_09",
-        "title": "Lesson 1 - Part 17: Clothes, Fashion & Shopping",
-        "titlePersian": "درس اول - بخش ۱۷: پوشاک، مد و خرید لباس",
-        "content": "Can I try on this blue jacket in medium size? Certainly, the changing rooms are right over there on the left. How does it fit? It fits perfectly!",
-        "contentPersian": "می‌توانم این ژاکت آبی سایز لارج را پرو کنم؟ حتماً، اتاق‌های پرو دقیقا سمت چپ قرار دارند. چطور است، اندازه‌تان است؟ کاملاً فیت و مناسب است!",
+        "title": "Track 09 - Lesson 1: Cities & Places",
+        "titlePersian": "بخش ۰۹ - درس اول: شهرها و مکان‌ها",
+        "content": "Lesson 1. Page 16. Exercise 2.\n\nLondon is in England. Rome is in Italy. Paris is in France.",
+        "contentPersian": "درس ۱. صفحه ۱۶. تمرین ۲.\n\nلندن در انگلستان است. رم در ایتالیا است. پاریس در فرانسه است.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_09.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:41"
+        "audioDuration": "0:27"
       },
       {
         "id": "tr_2_12",
-        "title": "Lesson 1 - Part 18: Hotel Reservation & Check-in",
-        "titlePersian": "درس اول - بخش ۱۸: رزرو هتل و پذیرش مسافر",
-        "content": "Good evening. I have a reservation under the name of Smith. Welcome Mr Smith, we have a double room reserved for you for three nights.",
-        "contentPersian": "عصر بخیر. من یک رزرو به نام اسمیت دارم. خوش آمدید آقای اسمیت، یک اتاق دو تخته برای سه شب برای شما رزرو شده است.",
+        "title": "Track 12 - Lesson 1: Verb To Be (I am, You are)",
+        "titlePersian": "بخش ۱۲ - درس اول: فعل بودن (من هستم، تو هستی)",
+        "content": "Lesson 1. Page 17. Grammar. Verb To Be.\n\nI am Sarah. You are David. He is Mark. She is Anna.",
+        "contentPersian": "درس ۱. صفحه ۱۷. گرامر. فعل بودن.\n\nمن سارا هستم. تو دیوید هستی. او مارک است. او آنّا است.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_12.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:38"
+        "audioDuration": "0:28"
       },
       {
         "id": "tr_2_13",
-        "title": "Lesson 1 - Part 19: Hotel Facilities & Amenities",
-        "titlePersian": "درس اول - بخش ۱۹: امکانات هتل و خدمات اتاق",
-        "content": "What time is breakfast served in the morning? Breakfast is served from seven to ten in the main dining hall. Is Wi-Fi available in the room? Yes, Wi-Fi is free.",
-        "contentPersian": "صبحانه چه ساعتی سرو می‌شود؟ صبحانه از ساعت هفت تا ده در سالن غذاخوری اصلی سرو می‌شود. آیا وای‌فای در اتاق موجود است؟ بله، وای‌فای رایگان است.",
+        "title": "Track 13 - Lesson 1: Negatives (I'm not, You aren't)",
+        "titlePersian": "بخش ۱۳ - درس اول: جملات منفی (من نیستم، تو نیستی)",
+        "content": "Lesson 1. Page 17. Exercise 2.\n\nI'm not from Spain. He isn't from Germany. They aren't students.",
+        "contentPersian": "درس ۱. صفحه ۱۷. تمرین ۲.\n\nمن اهل اسپانیا نیستم. او اهل آلمان نیست. آنها دانش‌آموز نیستند.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_13.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:35"
+        "audioDuration": "0:26"
       },
       {
         "id": "tr_2_15",
-        "title": "Lesson 1 - Part 20: Health, Medical & Feeling Unwell",
-        "titlePersian": "درس اول - بخش ۲۰: سلامت، پزشکی و مراجعه به بیمارستان",
-        "content": "How are you feeling today? I have a slight headache and a sore throat. You should drink warm water and get plenty of rest today.",
-        "contentPersian": "امروز چه احساسی داری؟ یک سردرد خفیف و گلو درد دارم. شما باید آب گرم بنوشید و امروز خوب استراحت کنید.",
+        "title": "Track 15 - Lesson 1: Short Answers (Yes, I am / No, I'm not)",
+        "titlePersian": "بخش ۱۵ - درس اول: پاسخ‌های کوتاه",
+        "content": "Lesson 1. Page 18. Exercise 1.\n\n- Are you from England?\n- Yes, I am.\n- Is she a student?\n- No, she isn't.",
+        "contentPersian": "درس ۱. صفحه ۱۸. تمرین ۱.\n\n- آیا اهل انگلستان هستید؟\n- بله، هستم.\n- آیا او دانش‌آموز است؟\n- خیر، نیست.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_15.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:37"
+        "audioDuration": "0:25"
       },
       {
         "id": "tr_2_16",
-        "title": "Lesson 1 - Part 21: At the Pharmacy & Medications",
-        "titlePersian": "درس اول - بخش ۲۱: خرید دارو در داروخانه",
-        "content": "Hello, do you have medicine for a bad cold? Yes, take these tablets twice a day after meals. Be sure to drink plenty of fluids as well.",
-        "contentPersian": "سلام، آیا دارویی برای سرماخوردگی شدید دارید؟ بله، این قرص‌ها را روزی دو بار بعد از غذا مصرف کنید. حتماً مایعات فراوان هم بنوشید.",
+        "title": "Track 16 - Lesson 1: Review & Conversation",
+        "titlePersian": "بخش ۱۶ - درس اول: مرور و مکالمه انتهای درس",
+        "content": "Lesson 1. Page 19. Practical English.\n\n- Good morning!\n- Good morning! How are you?\n- I'm fine, thanks. And you?\n- Very well, thank you.",
+        "contentPersian": "درس ۱. صفحه ۱۹. انگلیسی کاربردی.\n\n- صبح بخیر!\n- صبح بخیر! چطور هستید؟\n- خوبم، متشکرم. شما چطور؟\n- خیلی خوبم، ممنون.",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_16.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:40"
+        "audioDuration": "0:30"
       },
       {
         "id": "tr_2_17",
-        "title": "Lesson 1 - Part 22: City Bus Station & Transport",
-        "titlePersian": "درس اول - بخش ۲۲: حمل و نقل شهری و ایستگاه اتوبوس",
-        "content": "Excuse me, how do I get to the bus station from here? Go straight on down this road, then turn right at the traffic lights. The bus station is on your left, past the post office. Is it far from here? No, it is only a five-minute walk.",
-        "contentPersian": "ببخشید، چطور می‌توانم از اینجا به ایستگاه اتوبوس بروم؟ این جاده را مستقیم بروید، سپس در چراغ راهنمایی به راست بپیچید. ایستگاه اتوبوس سمت چپ شما، بعد از اداره پست است. آیا از اینجا دور است؟ خیر، فقط پنج دقیقه پیاده‌روی است.",
+        "title": "Track 17 - Lesson 1: Saying Goodbye",
+        "titlePersian": "بخش ۱۷ - درس اول: خداحافظی و پایان درس ۱",
+        "content": "Lesson 1. Page 19. Exercise 4. Saying Goodbye.\n\n- Goodbye, Sarah!\n- Bye, David! See you tomorrow!\n- Have a nice weekend!\n- Thanks, you too!",
+        "contentPersian": "درس ۱. صفحه ۱۹. تمرین ۴. خداحافظی.\n\n- خداحافظ، سارا!\n- خداحافظ، دیوید! فردا می‌بینمت!\n- آخر هفته خوبی داشته باشی!\n- ممنون، همچنین شما!",
         "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_17.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:59"
+        "audioDuration": "0:30"
       }
     ]
   },
