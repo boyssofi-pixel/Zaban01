@@ -40,9 +40,9 @@ fun HomeScreen(
     var selectedLevel by remember { mutableStateOf("همه") }
     val levelOptions = listOf("همه", "مبتدی", "متوسط", "فرامتوسط", "پیشرفته")
 
-    // Automatically sync updated online catalog if server URL is provided
+    // Automatically sync updated online catalog from user's GitHub repository
     LaunchedEffect(Unit) {
-        viewModel.refreshCatalog()
+        viewModel.refreshCatalog("https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/app/src/main/assets/books_catalog.json")
     }
 
     val filteredBooks = remember(selectedLevel, viewModel.books) {
