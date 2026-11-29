@@ -1,30 +1,21 @@
 package com.example.myapplication.ui.screens
 
 import android.net.Uri
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
 import android.widget.Toast
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.VolumeMute
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -37,9 +28,23 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.example.myapplication.data.AudioDownloadManager
 import com.example.myapplication.viewmodel.BookViewModel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.io.File
-import java.util.Locale
+
+// Convert Digits to Persian Numbers
+fun toPersianDigits(input: String): String {
+    val persianDigits = charArrayOf('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹')
+    return input.map { ch ->
+        if (ch in '0'..'9') persianDigits[ch - '0'] else ch
+    }.joinToString("")
+}
+
+// Format Ms to MM:SS
+fun formatMs(ms: Long): String {
+    val totalSeconds = (ms / 1000).toInt()
+    val minutes = totalSeconds / 60
+    val seconds = totalSeconds % 60
+    return String.format("%d:%02d", minutes, seconds)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,11 +59,7 @@ fun ReaderPlayerScreen(
     val chapterIndex = book.chapters.indexOfFirst { it.id == chapterId }.let { if (it >= 0) it else 0 }
     val chapter = book.chapters[chapterIndex]
 
-    val previousChapter = if (chapterIndex > 0) book.chapters[chapterIndex - 1] else null
-    val nextChapter = if (chapterIndex < book.chapters.size - 1) book.chapters[chapterIndex + 1] else null
-
     val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
     val downloadManager = remember { AudioDownloadManager(context) }
 
     // Dynamic lesson details from per-lesson JSON file
@@ -66,19 +67,14 @@ fun ReaderPlayerScreen(
         downloadManager.getChapterDetails(chapter.id, chapter.assetAudioPath)
     }
 
-    val displayTitle = lessonDetails?.title ?: chapter.title
     val displayTitlePersian = lessonDetails?.titlePersian ?: chapter.titlePersian
     val displayContent = lessonDetails?.content ?: chapter.content
     val displayContentPersian = lessonDetails?.contentPersian ?: chapter.contentPersian
 
     // Download & File State
     var downloadedFile by remember { mutableStateOf<File?>(downloadManager.getLocalAudioFile(chapter.id)) }
-    var isDownloading by remember { mutableStateOf(false) }
-    var downloadProgress by remember { mutableFloatStateOf(0f) }
-
     val hasLocalFile = downloadedFile != null
     val hasAssetFile = chapter.assetAudioPath != null
-    val isOfflineAvailable = hasLocalFile || hasAssetFile
 
     // Resolve Audio Uri
     val audioUri: Uri = remember(chapter.id, downloadedFile) {
@@ -94,38 +90,18 @@ fun ReaderPlayerScreen(
     var currentPositionMs by remember { mutableLongStateOf(0L) }
     var totalDurationMs by remember { mutableLongStateOf(1L) }
     var playbackSpeed by remember { mutableFloatStateOf(1.0f) }
-    var volumeLevel by remember { mutableFloatStateOf(1.0f) } // 0.0f to 2.0f (Volume Boost)
-    var isVolumeSliderVisible by remember { mutableStateOf(false) }
-    var isPersianTranslationVisible by remember { mutableStateOf(true) }
+    var volumeLevel by remember { mutableFloatStateOf(1.0f) }
+    var isRepeatEnabled by remember { mutableStateOf(false) }
+    var isPersianTranslationVisible by remember { mutableStateOf(false) }
+    var isSpeedMenuOpen by remember { mutableStateOf(false) }
 
-    // Sentences splitting for interactive synchronization
-    val sentences = remember(displayContent) {
-        displayContent.split(Regex("(?<=[.?!])\\s+")).filter { it.isNotBlank() }
-    }
-
-    // Active sentence index based on progress
-    val progressFraction = if (totalDurationMs > 0) {
-        (currentPositionMs.toFloat() / totalDurationMs.toFloat()).coerceIn(0f, 1f)
-    } else 0f
-
-    val activeSentenceIndex = if (isPlaying || currentPositionMs > 0L) {
-        (progressFraction * sentences.size).toInt().coerceIn(0, sentences.size - 1)
-    } else -1
-
-    // ExoPlayer Setup
-    var exoPlayer by remember { mutableStateOf<ExoPlayer?>(null) }
-    // TTS Setup (Fallback if no audio stream/file)
-    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
-
-    DisposableEffect(chapter.id, downloadedFile) {
-        isPlaying = false
-        currentPositionMs = 0L
-
-        val player = ExoPlayer.Builder(context).build().apply {
+    // ExoPlayer Initialization
+    val exoPlayer = remember(audioUri) {
+        ExoPlayer.Builder(context).build().apply {
             setMediaItem(MediaItem.fromUri(audioUri))
             prepare()
-            setPlaybackSpeed(playbackSpeed)
             volume = volumeLevel
+            repeatMode = if (isRepeatEnabled) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
             addListener(object : Player.Listener {
                 override fun onIsPlayingChanged(playing: Boolean) {
                     isPlaying = playing
@@ -138,638 +114,293 @@ fun ReaderPlayerScreen(
                 }
                 override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                     isPlaying = false
-                    Toast.makeText(context, "امکان ارتباط آنلاین وجود ندارد. استفاده از سیستم آفلاین...", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "در حال استفاده از صوت آفلاین...", Toast.LENGTH_SHORT).show()
                 }
             })
         }
-        exoPlayer = player
+    }
 
+    DisposableEffect(exoPlayer) {
         onDispose {
-            exoPlayer?.release()
-            exoPlayer = null
-            tts?.stop()
-            tts?.shutdown()
-            tts = null
+            exoPlayer.release()
         }
     }
 
-    // Synchronize position loop
-    LaunchedEffect(isPlaying, exoPlayer) {
-        if (exoPlayer != null) {
-            while (isPlaying) {
-                exoPlayer?.let { p ->
-                    currentPositionMs = p.currentPosition.coerceAtLeast(0L)
-                    val dur = p.duration
-                    if (dur > 0L) {
-                        totalDurationMs = dur
-                    }
-                }
-                delay(150)
-            }
+    // Position Tracking Loop
+    LaunchedEffect(isPlaying) {
+        while (isPlaying) {
+            currentPositionMs = exoPlayer.currentPosition.coerceAtLeast(0L)
+            totalDurationMs = exoPlayer.duration.coerceAtLeast(1L)
+            delay(150)
         }
     }
 
-    // Update volume when volumeLevel changes
-    LaunchedEffect(volumeLevel) {
-        exoPlayer?.volume = volumeLevel
+    // Sentences splitting
+    val sentences = remember(displayContent) {
+        displayContent.split(Regex("(?<=[.!?])\\s+")).filter { it.isNotBlank() }
     }
 
-    // Helper functions
-    fun formatTime(ms: Long): String {
-        val totalSecs = (ms / 1000).toInt()
-        val m = totalSecs / 60
-        val s = totalSecs % 60
-        return String.format(Locale.getDefault(), "%02d:%02d", m, s)
-    }
-
-    fun seekToFraction(fraction: Float) {
-        val targetMs = (fraction * totalDurationMs).toLong()
-        currentPositionMs = targetMs
-        exoPlayer?.seekTo(targetMs)
-    }
-
-    fun togglePlayPause() {
-        exoPlayer?.let { p ->
-            if (p.isPlaying) {
-                p.pause()
-            } else {
-                if (p.playbackState == Player.STATE_ENDED) {
-                    p.seekTo(0L)
-                }
-                p.play()
-            }
+    val currentSentenceIndex = remember(currentPositionMs, totalDurationMs, sentences) {
+        if (sentences.isEmpty() || totalDurationMs <= 0) 0
+        else {
+            val progress = currentPositionMs.toFloat() / totalDurationMs.toFloat()
+            (progress * sentences.size).toInt().coerceIn(0, sentences.size - 1)
         }
-    }
-
-    fun stopAudio() {
-        exoPlayer?.pause()
-        exoPlayer?.seekTo(0L)
-        isPlaying = false
-        currentPositionMs = 0L
-    }
-
-    fun seekBySeconds(seconds: Int) {
-        val deltaMs = seconds * 1000L
-        val newMs = (currentPositionMs + deltaMs).coerceIn(0L, totalDurationMs)
-        currentPositionMs = newMs
-        exoPlayer?.seekTo(newMs)
-    }
-
-    fun changeSpeed() {
-        val speeds = listOf(0.75f, 1.0f, 1.25f, 1.5f, 2.0f)
-        val nextIdx = (speeds.indexOf(playbackSpeed) + 1) % speeds.size
-        playbackSpeed = speeds[nextIdx]
-        exoPlayer?.playbackParameters = PlaybackParameters(playbackSpeed)
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Column {
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         Text(
-                            text = displayTitle,
-                            fontSize = 15.sp,
+                            text = toPersianDigits("${chapterIndex + 1} - $displayTitlePersian"),
+                            fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
-                            maxLines = 1
-                        )
-                        Text(
-                            text = book.title,
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1
+                            color = Color(0xFF1E293B)
                         )
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        stopAudio()
-                        onBackClick()
-                    }) {
+                    IconButton(onClick = { isSpeedMenuOpen = !isSpeedMenuOpen }) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "بازگشت"
+                            imageVector = Icons.Default.MoreVert,
+                            contentDescription = "منو",
+                            tint = Color(0xFF475569)
                         )
                     }
                 },
                 actions = {
-                    IconButton(onClick = { isPersianTranslationVisible = !isPersianTranslationVisible }) {
+                    IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = if (isPersianTranslationVisible) Icons.Default.Translate else Icons.Default.GTranslate,
-                            contentDescription = "نمایش/مخفی‌سازی ترجمه",
-                            tint = if (isPersianTranslationVisible) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "بستن",
+                            tint = Color(0xFF475569)
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                modifier = Modifier.shadow(2.dp)
+                    containerColor = Color.White
+                )
             )
         },
         bottomBar = {
-            // Audio Player Control Card
-            Card(
+            // Clean Bottom Minimalist Player Controls
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(12.dp, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)),
-                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                    .background(Color.White)
             ) {
-                Column(
+                // Divider Line
+                HorizontalDivider(color = Color(0xFFE2E8F0), thickness = 1.dp)
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Time & Slider Row
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Audio Source Indicator Pill & Download Action
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Surface(
-                            shape = CircleShape,
-                            color = when {
-                                hasLocalFile -> MaterialTheme.colorScheme.secondaryContainer
-                                hasAssetFile -> MaterialTheme.colorScheme.primaryContainer
-                                else -> MaterialTheme.colorScheme.tertiaryContainer
-                            }
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = when {
-                                        hasLocalFile -> Icons.Default.CheckCircle
-                                        hasAssetFile -> Icons.Default.AudioFile
-                                        else -> Icons.Default.Cloud
-                                    },
-                                    contentDescription = null,
-                                    tint = when {
-                                        hasLocalFile -> MaterialTheme.colorScheme.onSecondaryContainer
-                                        hasAssetFile -> MaterialTheme.colorScheme.onPrimaryContainer
-                                        else -> MaterialTheme.colorScheme.onTertiaryContainer
-                                    },
-                                    modifier = Modifier.size(13.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = when {
-                                        hasLocalFile -> "دانلود شده (پخش آفلاین)"
-                                        hasAssetFile -> "فایل صوتی نیتیو"
-                                        else -> "پخش آنلاین (استریم)"
-                                    },
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = when {
-                                        hasLocalFile -> MaterialTheme.colorScheme.onSecondaryContainer
-                                        hasAssetFile -> MaterialTheme.colorScheme.onPrimaryContainer
-                                        else -> MaterialTheme.colorScheme.onTertiaryContainer
-                                    }
-                                )
-                            }
-                        }
-
-                        // Download Button if online
-                        if (!hasLocalFile && !hasAssetFile) {
-                            if (isDownloading) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    CircularProgressIndicator(
-                                        progress = { downloadProgress },
-                                        modifier = Modifier.size(16.dp),
-                                        strokeWidth = 2.dp
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = "${(downloadProgress * 100).toInt()}%",
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            } else {
-                                TextButton(
-                                    onClick = {
-                                        isDownloading = true
-                                        coroutineScope.launch {
-                                            val jsonUrl = chapter.audioUrl.replace(".mp3", ".json")
-                                            val result = downloadManager.downloadChapterAudioAndText(
-                                                chapterId = chapter.id,
-                                                audioUrl = chapter.audioUrl,
-                                                jsonUrl = jsonUrl,
-                                                onProgress = { downloadProgress = it }
-                                            )
-                                            isDownloading = false
-                                            if (result.isSuccess) {
-                                                downloadedFile = result.getOrNull()
-                                                Toast.makeText(context, "فصل با موفقیت برای استفاده آفلاین ذخیره شد 🎉", Toast.LENGTH_SHORT).show()
-                                            } else {
-                                                Toast.makeText(context, "خطا در دانلود: ${result.exceptionOrNull()?.message}", Toast.LENGTH_SHORT).show()
-                                            }
-                                        }
-                                    },
-                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Download,
-                                        contentDescription = "دانلود",
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(3.dp))
-                                    Text("ذخیره آفلاین", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                }
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Timeline Slider & Timestamps
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = formatTime(currentPositionMs),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = formatTime(totalDurationMs),
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.outline
-                        )
-                    }
-
-                    Slider(
-                        value = progressFraction,
-                        onValueChange = { fraction ->
-                            seekToFraction(fraction)
-                        },
-                        colors = SliderDefaults.colors(
-                            thumbColor = MaterialTheme.colorScheme.primary,
-                            activeTrackColor = MaterialTheme.colorScheme.primary,
-                            inactiveTrackColor = MaterialTheme.colorScheme.primaryContainer
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(24.dp)
+                    Text(
+                        text = toPersianDigits(formatMs(currentPositionMs)),
+                        fontSize = 12.sp,
+                        color = Color(0xFF475569),
+                        fontWeight = FontWeight.Medium
                     )
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Slider(
+                        value = currentPositionMs.toFloat(),
+                        onValueChange = { pos ->
+                            exoPlayer.seekTo(pos.toLong())
+                            currentPositionMs = pos.toLong()
+                        },
+                        valueRange = 0f..totalDurationMs.toFloat().coerceAtLeast(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 8.dp),
+                        colors = SliderDefaults.colors(
+                            thumbColor = Color(0xFF1E293B),
+                            activeTrackColor = Color(0xFF334155),
+                            inactiveTrackColor = Color(0xFFE2E8F0)
+                        )
+                    )
 
-                    // Volume Boost Control Row
-                    AnimatedVisibility(visible = isVolumeSliderVisible) {
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 6.dp),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = if (volumeLevel == 0f) Icons.AutoMirrored.Filled.VolumeMute else Icons.AutoMirrored.Filled.VolumeUp,
-                                    contentDescription = "قدرت صدا",
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = "قدرت صدا: ${(volumeLevel * 100).toInt()}%",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Slider(
-                                    value = volumeLevel,
-                                    onValueChange = { volumeLevel = it },
-                                    valueRange = 0.0f..2.0f,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                        }
+                    Text(
+                        text = toPersianDigits(formatMs(totalDurationMs)),
+                        fontSize = 12.sp,
+                        color = Color(0xFF475569),
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Action Controls Row
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Translation / Lyrics Toggle
+                    IconButton(onClick = { isPersianTranslationVisible = !isPersianTranslationVisible }) {
+                        Icon(
+                            imageVector = Icons.Default.Translate,
+                            contentDescription = "ترجمه",
+                            tint = if (isPersianTranslationVisible) Color(0xFF2563EB) else Color(0xFF64748B),
+                            modifier = Modifier.size(26.dp)
+                        )
                     }
 
-                    // Secondary Control Buttons: -10s, Volume Boost Toggle, Speed Toggle, +10s
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedButton(
-                            onClick = { seekBySeconds(-10) },
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Replay10,
-                                contentDescription = "۱۰ ثانیه قبل",
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(2.dp))
-                            Text("-10s", fontSize = 11.sp)
-                        }
-
-                        // Volume Control Toggle Button
-                        IconButton(
-                            onClick = { isVolumeSliderVisible = !isVolumeSliderVisible },
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(if (volumeLevel > 1.0f) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant)
-                        ) {
-                            Icon(
-                                imageVector = if (volumeLevel == 0f) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = "تنظیم صدا",
-                                tint = if (volumeLevel > 1.0f) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-
-                        // Speed Pill Button
-                        Button(
-                            onClick = { changeSpeed() },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                            ),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
-                            shape = CircleShape
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Speed,
-                                contentDescription = null,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = "${playbackSpeed}x",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-
-                        OutlinedButton(
-                            onClick = { seekBySeconds(10) },
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text("+10s", fontSize = 11.sp)
-                            Spacer(modifier = Modifier.width(2.dp))
-                            Icon(
-                                imageVector = Icons.Default.Forward10,
-                                contentDescription = "۱۰ ثانیه بعد",
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
+                    // Replay 10 Seconds
+                    IconButton(onClick = {
+                        val newPos = (currentPositionMs - 10000).coerceAtLeast(0L)
+                        exoPlayer.seekTo(newPos)
+                        currentPositionMs = newPos
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Replay10,
+                            contentDescription = "-10s",
+                            tint = Color(0xFF1E293B),
+                            modifier = Modifier.size(28.dp)
+                        )
                     }
 
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // Primary Playback Buttons: Prev, Stop, Main Play/Pause, Next
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
+                    // Main Play / Pause Button
+                    IconButton(
+                        onClick = {
+                            if (isPlaying) exoPlayer.pause() else exoPlayer.play()
+                        },
+                        modifier = Modifier.size(48.dp)
                     ) {
-                        // Previous Track
-                        IconButton(
-                            onClick = {
-                                previousChapter?.let { prev ->
-                                    stopAudio()
-                                    onChapterSelect(book.id, prev.id)
-                                }
-                            },
-                            enabled = previousChapter != null
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.SkipPrevious,
-                                contentDescription = "فصل قبلی",
-                                modifier = Modifier.size(28.dp),
-                                tint = if (previousChapter != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
-                            )
-                        }
+                        Icon(
+                            imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = "پخش",
+                            tint = Color(0xFF0F172A),
+                            modifier = Modifier.size(38.dp)
+                        )
+                    }
 
-                        // Stop Button
-                        IconButton(onClick = { stopAudio() }) {
-                            Icon(
-                                imageVector = Icons.Default.Stop,
-                                contentDescription = "توقف",
-                                modifier = Modifier.size(26.dp),
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                        }
+                    // Forward 10 Seconds
+                    IconButton(onClick = {
+                        val newPos = (currentPositionMs + 10000).coerceAtMost(totalDurationMs)
+                        exoPlayer.seekTo(newPos)
+                        currentPositionMs = newPos
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Forward10,
+                            contentDescription = "+10s",
+                            tint = Color(0xFF1E293B),
+                            modifier = Modifier.size(28.dp)
+                        )
+                    }
 
-                        // Big Play / Pause Circle Button
-                        Surface(
-                            onClick = { togglePlayPause() },
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.primary,
-                            shadowElevation = 6.dp,
-                            modifier = Modifier.size(58.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                    contentDescription = if (isPlaying) "توقف موقت" else "پخش",
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(34.dp)
-                                )
-                            }
-                        }
-
-                        // Next Track
-                        IconButton(
-                            onClick = {
-                                nextChapter?.let { next ->
-                                    stopAudio()
-                                    onChapterSelect(book.id, next.id)
-                                }
-                            },
-                            enabled = nextChapter != null
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.SkipNext,
-                                contentDescription = "فصل بعدی",
-                                modifier = Modifier.size(28.dp),
-                                tint = if (nextChapter != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
-                            )
-                        }
+                    // Repeat Button
+                    IconButton(onClick = {
+                        isRepeatEnabled = !isRepeatEnabled
+                        exoPlayer.repeatMode = if (isRepeatEnabled) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Repeat,
+                            contentDescription = "تکرار",
+                            tint = if (isRepeatEnabled) Color(0xFF2563EB) else Color(0xFF64748B),
+                            modifier = Modifier.size(26.dp)
+                        )
                     }
                 }
+
+                Spacer(modifier = Modifier.height(12.dp))
             }
-        }
+        },
+        containerColor = Color.White
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .background(Color.White)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+                .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
-            // Chapter Title & Info Card
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
-                )
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = displayTitle,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = displayTitlePersian,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+            // Speed Options Row (if menu open)
+            AnimatedVisibility(visible = isSpeedMenuOpen) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color(0xFFF1F5F9),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("سرعت پخش:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF334155))
+                        listOf(0.75f, 1.0f, 1.25f, 1.5f, 2.0f).forEach { speed ->
+                            FilterChip(
+                                selected = playbackSpeed == speed,
+                                onClick = {
+                                    playbackSpeed = speed
+                                    exoPlayer.playbackParameters = PlaybackParameters(speed)
+                                },
+                                label = { Text("${speed}x", fontSize = 11.sp) }
+                            )
+                        }
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Persian Translation Card (if enabled)
-            AnimatedVisibility(visible = isPersianTranslationVisible) {
-                if (displayContentPersian.isNotBlank()) {
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 16.dp),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f)
-                        ),
-                        border = androidx.compose.foundation.BorderStroke(
-                            1.dp,
-                            MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f)
+            // Optional Persian Translation Section
+            AnimatedVisibility(visible = isPersianTranslationVisible && displayContentPersian.isNotBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color(0xFFEFF6FF),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp)
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text(
+                            text = "ترجمه روان فارسی:",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF1D4ED8)
                         )
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("🇮🇷", fontSize = 18.sp)
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = "ترجمه روان فارسی:",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = displayContentPersian,
-                                fontSize = 14.sp,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                lineHeight = 24.sp
-                            )
-                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = displayContentPersian,
+                            fontSize = 14.sp,
+                            color = Color(0xFF1E293B),
+                            lineHeight = 24.sp
+                        )
                     }
                 }
             }
 
-            // Interactive Sentences Reader List (Tap-to-seek)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            // Pure Minimal Reader Text Area (Clean Lines, Bold Active Sentence)
+            sentences.forEachIndexed { index, sentence ->
+                val isHighlighted = index == currentSentenceIndex
                 Text(
-                    text = "متن انگلیسی (همگام با صوت):",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    text = "برای رفتن به جمله، روی آن بزنید",
-                    fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.outline
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                sentences.forEachIndexed { index, sentence ->
-                    val isActive = index == activeSentenceIndex
-
-                    val animatedBgColor by animateColorAsState(
-                        targetValue = if (isActive) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surface
-                        },
-                        label = "sentenceBg"
-                    )
-
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                val targetFraction = index.toFloat() / sentences.size.toFloat()
-                                seekToFraction(targetFraction)
-                                if (!isPlaying) {
-                                    togglePlayPause()
-                                }
-                            },
-                        shape = RoundedCornerShape(14.dp),
-                        colors = CardDefaults.cardColors(containerColor = animatedBgColor),
-                        border = if (isActive) {
-                            androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-                        } else {
-                            androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                        },
-                        elevation = CardDefaults.cardElevation(defaultElevation = if (isActive) 4.dp else 1.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            if (isActive) {
-                                Box(
-                                    modifier = Modifier
-                                        .width(4.dp)
-                                        .height(28.dp)
-                                        .clip(RoundedCornerShape(2.dp))
-                                        .background(MaterialTheme.colorScheme.primary)
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
+                    text = sentence,
+                    fontSize = 17.sp,
+                    fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal,
+                    color = if (isHighlighted) Color(0xFF0F172A) else Color(0xFF475569),
+                    lineHeight = 28.sp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp)
+                        .clickable {
+                            if (sentences.isNotEmpty()) {
+                                val targetPos = ((index.toFloat() / sentences.size) * totalDurationMs).toLong()
+                                exoPlayer.seekTo(targetPos)
+                                currentPositionMs = targetPos
+                                if (!isPlaying) exoPlayer.play()
                             }
-
-                            Text(
-                                text = sentence,
-                                fontSize = 16.sp,
-                                lineHeight = 26.sp,
-                                fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
-                            )
                         }
-                    }
-                }
+                )
             }
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(100.dp))
         }
     }
 }
