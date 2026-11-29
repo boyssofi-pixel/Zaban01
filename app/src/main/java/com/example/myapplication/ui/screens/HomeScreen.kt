@@ -42,9 +42,9 @@ fun HomeScreen(
 
     val books by viewModel.booksState.collectAsState()
 
-    // Automatically sync updated online catalog if server URL is provided
+    // Automatically sync updated online catalog from user's Zaban02 GitHub repository
     LaunchedEffect(Unit) {
-        viewModel.refreshCatalog("https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/app/src/main/assets/books_catalog.json")
+        viewModel.refreshCatalog("https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/books_catalog.json")
     }
 
     val filteredBooks = remember(selectedLevel, books) {
