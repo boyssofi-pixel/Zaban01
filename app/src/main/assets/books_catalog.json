@@ -1,11 +1,11 @@
 [
   {
     "id": "efl_master_book",
-    "title": "English for Life (مجموعه کامل ۳۰ درس)",
+    "title": "English for Life - Lesson 01 (درس اول)",
     "author": "Oxford English Series (Tom Hutchinson)",
-    "description": "مجموعه آموزشی جامع English for Life شامل ۳۰ درس کاربردی مکالمه، درک شنیداری، واژگان و اصطلاحات روزمره از سطح مبتدی تا فرامتوسط.",
+    "description": "درس اول از مجموعه جامع English for Life شامل ۲۲ بخش کاربردی مکالمه، درک شنیداری، واژگان و اصطلاحات روزمره.",
     "coverEmoji": "📘",
-    "level": "مبتدی تا فرامتوسط (A1 - B1)",
+    "level": "مبتدی (A1)",
     "category": "دوره جامع ۳۰ درسی",
     "totalTime": "درس ۱ (۲۲ بخش صوتی)",
     "chapters": [
@@ -230,5 +230,16 @@
         "audioDuration": "0:59"
       }
     ]
+  },
+  {
+    "id": "efl_master_lesson_02",
+    "title": "English for Life - Lesson 02 (درس دوم)",
+    "author": "Oxford English Series (Tom Hutchinson)",
+    "description": "درس دوم از مجموعه ۳۰ درسی English for Life شامل مکالمات روزمره، درک شنیداری و واژگان کاربردی.",
+    "coverEmoji": "📕",
+    "level": "مبتدی (A1)",
+    "category": "درس ۲ از ۳۰ درس",
+    "totalTime": "آماده افزودن فایل‌های درس ۲",
+    "chapters": []
   }
 ]
