@@ -136,6 +136,10 @@ fun ReaderPlayerScreen(
                         currentPositionMs = totalDurationMs
                     }
                 }
+                override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                    isPlaying = false
+                    Toast.makeText(context, "امکان ارتباط آنلاین وجود ندارد. استفاده از سیستم آفلاین...", Toast.LENGTH_SHORT).show()
+                }
             })
         }
         exoPlayer = player
