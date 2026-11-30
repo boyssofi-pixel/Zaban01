@@ -3,243 +3,32 @@
     "id": "efl_master_book",
     "title": "English for Life - Lesson 01 (درس اول)",
     "author": "Oxford English Series (Tom Hutchinson)",
-    "description": "درس اول از مجموعه جامع English for Life شامل ۲۲ بخش کاربردی مکالمه، درک شنیداری، واژگان و اصطلاحات روزمره.",
+    "description": "درس اول از مجموعه جامع English for Life شامل فایل‌های صوتی و زیرنویس‌های هماهنگ‌شده SRT.",
     "coverEmoji": "📘",
     "level": "مبتدی (A1)",
     "category": "دوره جامع ۳۰ درسی",
-    "totalTime": "درس ۱ (۲۲ بخش صوتی)",
+    "totalTime": "درس ۱ (فایل‌های صوتی + زیرنویس SRT)",
     "chapters": [
       {
         "id": "tr_1_06",
-        "title": "Track 06 - Lesson 1: Hello & Introductions",
-        "titlePersian": "بخش ۶ - درس اول: سلام و احوالپرسی",
-        "content": "English for Life. Beginner. Student's Book. Tom Hutchinson. Oxford University Press. Lesson 1. Hello. Page 4. Exercise 1. Listening.\n\n- Hello. I'm Sarah.\n- Hello. I'm David.",
-        "contentPersian": "انگلیسی برای زندگی. سطح مبتدی. کتاب دانش‌آموز. تام هاچینسون. انتشارات دانشگاه آکسفورد. درس ۱. سلام. صفحه ۴. تمرین ۱. گوش دادن.\n\n- سلام. من سارا هستم.\n- سلام. من دیوید هستم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_06.mp3",
+        "title": "Track 06 - What's your mobile number?",
+        "titlePersian": "بخش ۶ - شماره موبایلت چنده؟",
+        "content": "1.5.1. What's your mobile number, Lucy?\nIt's 0, 7, 2, 6, 1, double 4, double 8, 3, 0, 2.\nWhat's your phone number, Peter?\nIt's 0, 2, 0, 9, 1, 4, 6, 7, double 3.\n3. What's your number, Russell?\nMy mobile, yes. It's 0, 7, 9, 3, 0, double 5, double 7, 3, 2, 4.\nWhat's your phone number, Melanie?\nIt's 0, 1, 6, 3, 4, 8, 1, double 0, 5, 2.",
+        "contentPersian": "شماره موبایلت چنده لوسی؟\nشماره من ۰۷۲۶۱۴۴۸۸۳۰۲ است.\nشماره تلفنت چنده پیتر؟\nشماره من ۰۲۰۹۱۴۶۷۳۳ است.\nشماره تو چنده راسل؟\nموبایلم؟ بله. ۰۷۹۳۰۵۵۷۷۳۲۴ است.\nشماره تلفنت چنده ملانی؟\n۰۱۶۳۴۸۱۰۰۵۲ است.",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/1-06-Traccia%206.mp3",
         "assetAudioPath": null,
-        "audioDuration": "0:35"
+        "audioDuration": "1:13"
       },
       {
         "id": "tr_1_22",
-        "title": "Track 22 - Lesson 1: Numbers 0 to 10",
-        "titlePersian": "بخش ۲۲ - درس اول: اعداد ۰ تا ۱۰",
-        "content": "Lesson 1. Page 5. Exercise 4. Numbers 0 to 10.\n\nZero, one, two, three, four, five, six, seven, eight, nine, ten.",
-        "contentPersian": "درس ۱. صفحه ۵. تمرین ۴. اعداد ۰ تا ۱۰.\n\nصفر، یک، دو، سه، چهار، پنج، شش، هفت، هشت، نه، ده.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_22.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:30"
-      },
-      {
-        "id": "tr_1_34",
-        "title": "Track 34 - Lesson 1: Days of the Week",
-        "titlePersian": "بخش ۳۴ - درس اول: روزهای هفته",
-        "content": "Lesson 1. Page 6. Exercise 1. Days of the week.\n\nMonday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
-        "contentPersian": "درس ۱. صفحه ۶. تمرین ۱. روزهای هفته.\n\nدوشنبه، سه‌شنبه، چهارشنبه، پنج‌شنبه، جمعه، شنبه، یک‌شنبه.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_34.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:32"
-      },
-      {
-        "id": "tr_1_47",
-        "title": "Track 47 - Lesson 1: Personal Questions & Countries",
-        "titlePersian": "بخش ۴۷ - درس اول: سوالات شخصی و کشورها",
-        "content": "Lesson 1. Page 7. Exercise 2.\n\n- What's your name?\n- My name's Sarah.\n- Where are you from?\n- I'm from England.",
-        "contentPersian": "درس ۱. صفحه ۷. تمرین ۲.\n\n- اسم شما چیست؟\n- اسم من سارا است.\n- شما اهل کجا هستید؟\n- من اهل انگلستان هستم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_47.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:25"
-      },
-      {
-        "id": "tr_1_52",
-        "title": "Track 52 - Lesson 1: At the Café - Ordering Coffee",
-        "titlePersian": "بخش ۵۲ - درس اول: در کافه - سفارش قهوه",
-        "content": "Lesson 1. Page 8. Exercise 1. At the Café.\n\n- Hello. Can I help you?\n- A cup of coffee, please.\n- Here you are.\n- Thank you.",
-        "contentPersian": "درس ۱. صفحه ۸. تمرین ۱. در کافه.\n\n- سلام. چطور می‌توانم کمکتان کنم؟\n- یک فنجان قهوه، لطفا.\n- بفرمایید.\n- متشکرم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_52.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:28"
-      },
-      {
-        "id": "tr_1_53",
-        "title": "Track 53 - Lesson 1: Prices & Ordering Drinks",
-        "titlePersian": "بخش ۵۳ - درس اول: قیمت‌ها و سفارش نوشیدنی",
-        "content": "Lesson 1. Page 8. Exercise 3. Prices.\n\n- How much is a cup of tea?\n- One pound fifty, please.\n- Here you are.\n- Thank you.",
-        "contentPersian": "درس ۱. صفحه ۸. تمرین ۳. قیمت‌ها.\n\n- قیمت یک فنجان چای چقدر است؟\n- یک پوند و پنجاه پنس، لطفا.\n- بفرمایید.\n- متشکرم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_53.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:26"
-      },
-      {
-        "id": "tr_1_64",
-        "title": "Track 64 - Lesson 1: Alphabet & Spelling Names",
-        "titlePersian": "بخش ۶۴ - درس اول: الفبا و هجی کردن اسامی",
-        "content": "Lesson 1. Page 9. Exercise 1. The Alphabet.\n\nA, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.\n\n- How do you spell your name?\n- S-A-R-A-H.",
-        "contentPersian": "درس ۱. صفحه ۹. تمرین ۱. حروف الفبا.\n\nحروف الفبای انگلیسی A تا Z.\n\n- اسمتان را چطور هجی می‌کنید؟\n- اس-آ-آر-آ-اچ (S-A-R-A-H).",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_64.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:40"
-      },
-      {
-        "id": "tr_1_65",
-        "title": "Track 65 - Lesson 1: Spelling Practice",
-        "titlePersian": "بخش ۶۵ - درس اول: تمرین هجی کلمات",
-        "content": "Lesson 1. Page 9. Exercise 3. Spelling practice.\n\n- Can you spell your surname, please?\n- Yes, H-U-T-C-H-I-N-S-O-N.\n- Thank you.",
-        "contentPersian": "درس ۱. صفحه ۹. تمرین ۳. تمرین هجی کلمات.\n\n- می‌توانید نام خانوادگی خود را هجی کنید؟\n- بله، H-U-T-C-H-I-N-S-O-N.\n- متشکرم.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_65.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:35"
-      },
-      {
-        "id": "tr_1_66",
-        "title": "Track 66 - Lesson 1: Listening & Checking Names",
-        "titlePersian": "بخش ۶۶ - درس اول: چک کردن اسامی و تلفظ",
-        "content": "Lesson 1. Page 10. Exercise 1.\n\n- Hello, I'm Mark Johnson.\n- Nice to meet you, Mark.\n- What's your phone number?\n- It's 07890 123456.",
-        "contentPersian": "درس ۱. صفحه ۱۰. تمرین ۱.\n\n- سلام، من مارک جانسون هستم.\n- از دیدنتان خوشوقتم مارک.\n- شماره تلفنتان چیست؟\n- ۰۷۸۹۰۱۲۳۴۵۶ است.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_66.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:38"
-      },
-      {
-        "id": "tr_1_69",
-        "title": "Track 69 - Lesson 1: Everyday Objects",
-        "titlePersian": "بخش ۶۹ - درس اول: اشیاء روزمره",
-        "content": "Lesson 1. Page 11. Exercise 2. Everyday Objects.\n\na book, a pen, a phone, a bag, a key, a laptop, an umbrella.",
-        "contentPersian": "درس ۱. صفحه ۱۱. تمرین ۲. اشیاء روزمره.\n\nیک کتاب، یک قلم، یک تلفن، یک کیف، یک کلید، یک لپ‌تاپ، یک چتر.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_69.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:30"
-      },
-      {
-        "id": "tr_1_76",
-        "title": "Track 76 - Lesson 1: Plural Nouns",
-        "titlePersian": "بخش ۷۶ - درس اول: اسم‌های جمع",
-        "content": "Lesson 1. Page 12. Exercise 1. Plural Nouns.\n\none book -> two books\none pen -> three pens\none key -> four keys",
-        "contentPersian": "درس ۱. صفحه ۱۲. تمرین ۱. اسم‌های جمع.\n\nیک کتاب -> دو کتاب\nیک قلم -> سه قلم\nیک کلید -> چهار کلید",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_76.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:28"
-      },
-      {
-        "id": "tr_1_79",
-        "title": "Track 79 - Lesson 1: Classroom Language",
-        "titlePersian": "بخش ۷۹ - درس اول: جملات پرکاربرد کلاس درس",
-        "content": "Lesson 1. Page 13. Exercise 1. Classroom Language.\n\n- Open your books, please.\n- Close your books.\n- Listen and repeat.\n- Look at page four.",
-        "contentPersian": "درس ۱. صفحه ۱۳. تمرین ۱. اصطلاحات کلاس درس.\n\n- لطفاً کتاب‌هایتان را باز کنید.\n- کتاب‌هایتان را ببندید.\n- گوش دهید و تکرار کنید.\n- به صفحه چهار نگاه کنید.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_79.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:24"
-      },
-      {
-        "id": "tr_1_81",
-        "title": "Track 81 - Lesson 1: Classroom Questions",
-        "titlePersian": "بخش ۸۱ - درس اول: سوالات کلاس درس",
-        "content": "Lesson 1. Page 13. Exercise 3.\n\n- Sorry, can you repeat that, please?\n- What does this word mean?\n- How do you say this in English?",
-        "contentPersian": "درس ۱. صفحه ۱۳. تمرین ۳.\n\n- ببخشید، می‌توانید تکرار کنید؟\n- معنی این کلمه چیست؟\n- این را به انگلیسی چطور می‌گویند؟",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_81.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:26"
-      },
-      {
-        "id": "tr_1_83",
-        "title": "Track 83 - Lesson 1: Pronunciation & Sounds",
-        "titlePersian": "بخش ۸۳ - درس اول: تلفظ و صداهای انگلیسی",
-        "content": "Lesson 1. Page 14. Exercise 1. Pronunciation.\n\nListen to the sounds: /h/ hello, /s/ Sarah, /m/ my name.",
-        "contentPersian": "درس ۱. صفحه ۱۴. تمرین ۱. تلفظ.\n\nبه صداها گوش دهید: /h/ در سلام، /s/ در سارا، /m/ در اسمی.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_1_83.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:25"
-      },
-      {
-        "id": "tr_2_04",
-        "title": "Track 04 - Lesson 1: Countries & Nationalities",
-        "titlePersian": "بخش ۰۴ - درس اول: کشورها و ملیت‌ها",
-        "content": "Lesson 1. Page 15. Exercise 1. Countries.\n\nEngland, Spain, Italy, Brazil, Japan, China, Russia, Germany.",
-        "contentPersian": "درس ۱. صفحه ۱۵. تمرین ۱. کشورها.\n\nانگلستان، اسپانیا، ایتالیا، برزیل، ژاپن، چین، روسیه، آلمان.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_04.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:30"
-      },
-      {
-        "id": "tr_2_06",
-        "title": "Track 06 - Lesson 1: Where are you from?",
-        "titlePersian": "بخش ۰۶ - درس اول: اهل کجا هستید؟",
-        "content": "Lesson 1. Page 15. Exercise 3.\n\n- Where are you from?\n- I'm from Milan, in Italy.\n- Where is he from?\n- He's from Tokyo, in Japan.",
-        "contentPersian": "درس ۱. صفحه ۱۵. تمرین ۳.\n\n- شما اهل کجا هستید؟\n- من اهل میلان در ایتالیا هستم.\n- او اهل کجا است؟\n- او اهل توکیو در ژاپن است.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_06.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:28"
-      },
-      {
-        "id": "tr_2_09",
-        "title": "Track 09 - Lesson 1: Cities & Places",
-        "titlePersian": "بخش ۰۹ - درس اول: شهرها و مکان‌ها",
-        "content": "Lesson 1. Page 16. Exercise 2.\n\nLondon is in England. Rome is in Italy. Paris is in France.",
-        "contentPersian": "درس ۱. صفحه ۱۶. تمرین ۲.\n\nلندن در انگلستان است. رم در ایتالیا است. پاریس در فرانسه است.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_09.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:27"
-      },
-      {
-        "id": "tr_2_12",
-        "title": "Track 12 - Lesson 1: Verb To Be (I am, You are)",
-        "titlePersian": "بخش ۱۲ - درس اول: فعل بودن (من هستم، تو هستی)",
-        "content": "Lesson 1. Page 17. Grammar. Verb To Be.\n\nI am Sarah. You are David. He is Mark. She is Anna.",
-        "contentPersian": "درس ۱. صفحه ۱۷. گرامر. فعل بودن.\n\nمن سارا هستم. تو دیوید هستی. او مارک است. او آنّا است.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_12.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:28"
-      },
-      {
-        "id": "tr_2_13",
-        "title": "Track 13 - Lesson 1: Negatives (I'm not, You aren't)",
-        "titlePersian": "بخش ۱۳ - درس اول: جملات منفی (من نیستم، تو نیستی)",
-        "content": "Lesson 1. Page 17. Exercise 2.\n\nI'm not from Spain. He isn't from Germany. They aren't students.",
-        "contentPersian": "درس ۱. صفحه ۱۷. تمرین ۲.\n\nمن اهل اسپانیا نیستم. او اهل آلمان نیست. آنها دانش‌آموز نیستند.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_13.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:26"
-      },
-      {
-        "id": "tr_2_15",
-        "title": "Track 15 - Lesson 1: Short Answers (Yes, I am / No, I'm not)",
-        "titlePersian": "بخش ۱۵ - درس اول: پاسخ‌های کوتاه",
-        "content": "Lesson 1. Page 18. Exercise 1.\n\n- Are you from England?\n- Yes, I am.\n- Is she a student?\n- No, she isn't.",
-        "contentPersian": "درس ۱. صفحه ۱۸. تمرین ۱.\n\n- آیا اهل انگلستان هستید؟\n- بله، هستم.\n- آیا او دانش‌آموز است؟\n- خیر، نیست.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_15.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:25"
-      },
-      {
-        "id": "tr_2_16",
-        "title": "Track 16 - Lesson 1: Review & Conversation",
-        "titlePersian": "بخش ۱۶ - درس اول: مرور و مکالمه انتهای درس",
-        "content": "Lesson 1. Page 19. Practical English.\n\n- Good morning!\n- Good morning! How are you?\n- I'm fine, thanks. And you?\n- Very well, thank you.",
-        "contentPersian": "درس ۱. صفحه ۱۹. انگلیسی کاربردی.\n\n- صبح بخیر!\n- صبح بخیر! چطور هستید؟\n- خوبم، متشکرم. شما چطور؟\n- خیلی خوبم، ممنون.",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_16.mp3",
-        "assetAudioPath": null,
-        "audioDuration": "0:30"
-      },
-      {
-        "id": "tr_2_17",
-        "title": "Track 17 - Lesson 1: Saying Goodbye",
-        "titlePersian": "بخش ۱۷ - درس اول: خداحافظی و پایان درس ۱",
-        "content": "Lesson 1. Page 19. Exercise 4. Saying Goodbye.\n\n- Goodbye, Sarah!\n- Bye, David! See you tomorrow!\n- Have a nice weekend!\n- Thanks, you too!",
-        "contentPersian": "درس ۱. صفحه ۱۹. تمرین ۴. خداحافظی.\n\n- خداحافظ، سارا!\n- خداحافظ، دیوید! فردا می‌بینمت!\n- آخر هفته خوبی داشته باشی!\n- ممنون، همچنین شما!",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban02/main/audio/00/tr_2_17.mp3",
+        "title": "Track 22 - Names & Family Members",
+        "titlePersian": "بخش ۲۲ - اسامی و اعضای خانواده",
+        "content": "6.1 His name's Ryan, her name's Cindy, their surname is Gascal.\nThis is their dog, its name is Rover.\nThis is our son, his name's Russell.\nThis is our daughter, her name's Melanie.",
+        "contentPersian": "اسم او رایان است، اسم او سیندی است، فامیلشان گاسکال است.\nاین سگ آنهاست، اسمش روور است.\nاین پسر ماست، اسمش راسل است.\nاین دختر ماست، اسمش ملانی است.",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/1-22-Traccia%2022.mp3",
         "assetAudioPath": null,
         "audioDuration": "0:30"
       }
     ]
-  },
-  {
-    "id": "efl_master_lesson_02",
-    "title": "English for Life - Lesson 02 (درس دوم)",
-    "author": "Oxford English Series (Tom Hutchinson)",
-    "description": "درس دوم از مجموعه ۳۰ درسی English for Life شامل مکالمات روزمره، درک شنیداری و واژگان کاربردی.",
-    "coverEmoji": "📕",
-    "level": "مبتدی (A1)",
-    "category": "درس ۲ از ۳۰ درس",
-    "totalTime": "آماده افزودن فایل‌های درس ۲",
-    "chapters": []
   }
 ]
