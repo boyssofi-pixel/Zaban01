@@ -32,6 +32,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.example.myapplication.data.AudioDownloadManager
+import com.example.myapplication.data.LeitnerManager
+import com.example.myapplication.data.LeitnerWord
 import com.example.myapplication.viewmodel.BookViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -54,41 +56,120 @@ fun formatMs(ms: Long): String {
     return String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
 }
 
-// Built-in English-Persian Dictionary Data Definition
-data class DictionaryEntry(
+// Multi-Dictionary Data Entry (2 English Dictionaries + 1 Persian Dictionary)
+data class MultiDictionaryEntry(
     val word: String,
     val phonetic: String,
     val type: String,
-    val meaningPersian: String,
+    val meaningPersian: String,          // Dictionary 1: Persian
+    val definitionOxfordEn: String,      // Dictionary 2: Oxford English-English
+    val definitionCambridgeEn: String,   // Dictionary 3: Cambridge Simple English
     val exampleEn: String,
     val exampleFa: String
 )
 
-fun lookupDictionary(word: String): DictionaryEntry {
+fun lookupMultiDictionary(word: String): MultiDictionaryEntry {
     val clean = word.replace(Regex("[^a-zA-Z]"), "").lowercase(Locale.ENGLISH)
     return when (clean) {
-        "mobile" -> DictionaryEntry("mobile", "/ˈməʊ.baɪl/", "اسم (Noun)", "تلفن همراه، موبایل، قابل حمل", "What's your mobile number?", "شماره موبایلت چنده؟")
-        "number" -> DictionaryEntry("number", "/ˈnʌm.bər/", "اسم (Noun)", "شماره، عدد، تعداد", "My phone number is 12345.", "شماره تلفنم ۱۲۳۴۵ است.")
-        "phone" -> DictionaryEntry("phone", "/fəʊn/", "اسم (Noun)", "تلفن، گوشی", "Can I use your phone?", "می‌توانم از تلفنت استفاده کنم؟")
-        "name" -> DictionaryEntry("name", "/neɪm/", "اسم (Noun)", "نام، اسم، شهرت", "My name is Sarah.", "اسم من ساراست.")
-        "passport" -> DictionaryEntry("passport", "/ˈpɑːs.pɔːt/", "اسم (Noun)", "گذرنامه، پاسپورت", "Show your passport, please.", "لطفاً پاسپورت خود را نشان دهید.")
-        "family" -> DictionaryEntry("family", "/ˈfæm.əl.i/", "اسم (Noun)", "خانواده، فامیل", "Do you have a big family?", "آیا خانواده بزرگی داری؟")
-        "daughter" -> DictionaryEntry("daughter", "/ˈdɔː.tər/", "اسم (Noun)", "دختر (فرزند دختر)", "This is our daughter, Melanie.", "این دختر ما، ملانی است.")
-        "son" -> DictionaryEntry("son", "/sʌn/", "اسم (Noun)", "پسر (فرزند پسر)", "This is our son, Russell.", "این پسر ما، راسل است.")
-        "surname" -> DictionaryEntry("surname", "/ˈsɜː.neɪm/", "اسم (Noun)", "نام خانوادگی، فامیل", "Their surname is Gascal.", "نام خانوادگی آنها گاسکال است.")
-        "dog" -> DictionaryEntry("dog", "/dɒɡ/", "اسم (Noun)", "سگ", "Its name is Rover.", "اسمش روور است.")
-        "coffee" -> DictionaryEntry("coffee", "/ˈkɒf.i/", "اسم (Noun)", "قهوه", "A cup of coffee, please.", "یک فنجان قهوه، لطفا.")
-        "tea" -> DictionaryEntry("tea", "/tiː/", "اسم (Noun)", "چای", "How much is a cup of tea?", "قیمت یک فنجان چای چقدر است؟")
-        "pound" -> DictionaryEntry("pound", "/paʊnd/", "اسم (Noun)", "پوند (واحد پول بریتانیا)", "One pound fifty, please.", "یک پوند و پنجاه پنس، لطفا.")
-        "alphabet" -> DictionaryEntry("alphabet", "/ˈæl.fə.bet/", "اسم (Noun)", "الفبا", "The English alphabet has 26 letters.", "الفبای انگلیسی ۲۶ حرف دارد.")
-        "spell" -> DictionaryEntry("spell", "/spel/", "فعل (Verb)", "هجی کردن، بخش کردن کلمه", "How do you spell your name?", "اسمتان را چطور هجی می‌کنید؟")
-        else -> DictionaryEntry(
+        "mobile" -> MultiDictionaryEntry(
+            word = "mobile",
+            phonetic = "/ˈməʊ.baɪl/",
+            type = "اسم (Noun)",
+            meaningPersian = "تلفن همراه، موبایل، دستگاه ارتباطی قابل حمل",
+            definitionOxfordEn = "A wireless handheld device that allows users to make calls and send text messages.",
+            definitionCambridgeEn = "A phone that you can carry with you everywhere.",
+            exampleEn = "What's your mobile number, Lucy?",
+            exampleFa = "شماره موبایلت چنده لوسی؟"
+        )
+        "number" -> MultiDictionaryEntry(
+            word = "number",
+            phonetic = "/ˈnʌm.bər/",
+            type = "اسم (Noun)",
+            meaningPersian = "شماره، عدد، تعداد، رقم",
+            definitionOxfordEn = "An arithmetical value, expressed by a word, symbol, or figure, representing a particular quantity.",
+            definitionCambridgeEn = "A sign or word that shows a quantity or position.",
+            exampleEn = "What's your phone number, Peter?",
+            exampleFa = "شماره تلفنت چنده پیتر؟"
+        )
+        "phone" -> MultiDictionaryEntry(
+            word = "phone",
+            phonetic = "/fəʊn/",
+            type = "اسم (Noun)",
+            meaningPersian = "تلفن، گوشی، دستگاه ارتباط صوتی",
+            definitionOxfordEn = "A system for transmitting voices over a distance using wire or radio signals.",
+            definitionCambridgeEn = "A piece of equipment that you use to talk to someone in another place.",
+            exampleEn = "Can I use your phone, please?",
+            exampleFa = "می‌توانم از تلفنت استفاده کنم؟"
+        )
+        "name" -> MultiDictionaryEntry(
+            word = "name",
+            phonetic = "/neɪm/",
+            type = "اسم (Noun)",
+            meaningPersian = "نام، اسم، شهرت",
+            definitionOxfordEn = "A word or set of words by which a person, animal, place, or thing is known.",
+            definitionCambridgeEn = "The word or words that a person or thing is called.",
+            exampleEn = "My name is Sarah.",
+            exampleFa = "اسم من ساراست."
+        )
+        "family" -> MultiDictionaryEntry(
+            word = "family",
+            phonetic = "/ˈfæm.əl.i/",
+            type = "اسم (Noun)",
+            meaningPersian = "خانواده، فامیل، خاندان",
+            definitionOxfordEn = "A group of one or more parents and their children living together as a unit.",
+            definitionCambridgeEn = "A group of people who are related to each other.",
+            exampleEn = "This is our family.",
+            exampleFa = "این خانواده ماست."
+        )
+        "daughter" -> MultiDictionaryEntry(
+            word = "daughter",
+            phonetic = "/ˈdɔː.tər/",
+            type = "اسم (Noun)",
+            meaningPersian = "دختر (فرزند دختر)",
+            definitionOxfordEn = "A person's female child.",
+            definitionCambridgeEn = "Someone's female child.",
+            exampleEn = "This is our daughter, Melanie.",
+            exampleFa = "این دختر ما، ملانی است."
+        )
+        "son" -> MultiDictionaryEntry(
+            word = "son",
+            phonetic = "/sʌn/",
+            type = "اسم (Noun)",
+            meaningPersian = "پسر (فرزند پسر)",
+            definitionOxfordEn = "A person's male child.",
+            definitionCambridgeEn = "Someone's male child.",
+            exampleEn = "This is our son, Russell.",
+            exampleFa = "این پسر ما، راسل است."
+        )
+        "surname" -> MultiDictionaryEntry(
+            word = "surname",
+            phonetic = "/ˈsɜː.neɪm/",
+            type = "اسم (Noun)",
+            meaningPersian = "نام خانوادگی، فامیل",
+            definitionOxfordEn = "A hereditary name common to all members of a family, as distinct from a given name.",
+            definitionCambridgeEn = "The name that you share with other members of your family.",
+            exampleEn = "Their surname is Gascal.",
+            exampleFa = "نام خانوادگی آنها گاسکال است."
+        )
+        "dog" -> MultiDictionaryEntry(
+            word = "dog",
+            phonetic = "/dɒɡ/",
+            type = "اسم (Noun)",
+            meaningPersian = "سگ، حیوان خانگی وفادار",
+            definitionOxfordEn = "A domesticated carnivorous mammal that typically has a long snout and an acute sense of smell.",
+            definitionCambridgeEn = "An animal with four legs and a tail, often kept as a pet.",
+            exampleEn = "This is their dog, its name is Rover.",
+            exampleFa = "این سگ آنهاست، اسمش روور است."
+        )
+        else -> MultiDictionaryEntry(
             word = clean.ifBlank { word },
             phonetic = "/${clean}/",
             type = "واژه (Word)",
-            meaningPersian = "معنی واژه «$clean» در کاتالوگ آموزشی زبان یار",
-            exampleEn = "Sentence with $clean",
-            exampleFa = "مثال کاربردی برای $clean"
+            meaningPersian = "معنی واژه «$clean» در دیکشنری اختصاصی زبان یار",
+            definitionOxfordEn = "General English vocabulary definition for '$clean'.",
+            definitionCambridgeEn = "Simple everyday English definition for '$clean'.",
+            exampleEn = "Sample sentence using the word $clean.",
+            exampleFa = "مثال کاربردی برای واژه $clean"
         )
     }
 }
@@ -112,6 +193,7 @@ fun ReaderPlayerScreen(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val downloadManager = remember { AudioDownloadManager(context) }
+    val leitnerManager = remember { LeitnerManager(context) }
 
     // TextToSpeech for Dictionary pronunciation
     var ttsEngine by remember { mutableStateOf<TextToSpeech?>(null) }
@@ -163,8 +245,9 @@ fun ReaderPlayerScreen(
     var isVolumeSliderVisible by remember { mutableStateOf(false) }
     var isPersianTranslationVisible by remember { mutableStateOf(true) }
 
-    // Dictionary Sheet State
-    var selectedWordForDictionary by remember { mutableStateOf<DictionaryEntry?>(null) }
+    // Multi-Dictionary Sheet State
+    var selectedWordForDictionary by remember { mutableStateOf<MultiDictionaryEntry?>(null) }
+    var selectedDictTab by remember { mutableIntStateOf(0) } // 0: Persian, 1: Oxford En, 2: Cambridge En
 
     // ExoPlayer Initialization
     val exoPlayer = remember(audioUri) {
@@ -269,7 +352,7 @@ fun ReaderPlayerScreen(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .padding(bottom = 220.dp) // High bottom padding so content never gets covered
+                    .padding(bottom = 220.dp)
             ) {
                 // Lesson Title Header
                 Card(
@@ -323,7 +406,7 @@ fun ReaderPlayerScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Persian Translation Card (if enabled)
+                // Persian Translation Card
                 AnimatedVisibility(visible = isPersianTranslationVisible && displayContentPersian.isNotBlank()) {
                     Card(
                         modifier = Modifier
@@ -356,7 +439,7 @@ fun ReaderPlayerScreen(
                     }
                 }
 
-                // Interactive Click-on-Word English Reader Canvas
+                // Interactive Click-on-Word Reader Canvas
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
@@ -365,15 +448,12 @@ fun ReaderPlayerScreen(
                     )
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "🇬🇧 متن انگلیسی (لمس کلمه = دیکشنری):",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
+                        Text(
+                            text = "🇬🇧 متن انگلیسی (لمس کلمه = دیکشنری):",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
                         Spacer(modifier = Modifier.height(10.dp))
 
                         sentences.forEachIndexed { sIndex, sentence ->
@@ -389,10 +469,7 @@ fun ReaderPlayerScreen(
                                     )
                                     .padding(8.dp)
                             ) {
-                                // Clickable Words Flow Row
-                                FlowRow(
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
+                                FlowRow(modifier = Modifier.fillMaxWidth()) {
                                     val words = sentence.split(" ")
                                     words.forEach { rawWord ->
                                         Text(
@@ -404,8 +481,9 @@ fun ReaderPlayerScreen(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(4.dp))
                                                 .clickable {
-                                                    val entry = lookupDictionary(rawWord)
+                                                    val entry = lookupMultiDictionary(rawWord)
                                                     selectedWordForDictionary = entry
+                                                    selectedDictTab = 0 // Default Dictionary Tab: Persian
                                                 }
                                                 .padding(horizontal = 2.dp)
                                         )
@@ -454,8 +532,8 @@ fun ReaderPlayerScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 28.dp) // Added vertical margin so it stays high above phone controls!
-                    .navigationBarsPadding() // Fixed bottom margin so it never goes under system buttons!
+                    .padding(horizontal = 12.dp, vertical = 28.dp)
+                    .navigationBarsPadding()
                     .shadow(12.dp, RoundedCornerShape(24.dp)),
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -492,7 +570,6 @@ fun ReaderPlayerScreen(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Playback Speed Toggle
                         TextButton(onClick = {
                             playbackSpeed = when (playbackSpeed) {
                                 0.75f -> 1.0f
@@ -506,7 +583,6 @@ fun ReaderPlayerScreen(
                             Text("${playbackSpeed}x", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
 
-                        // Replay 10s
                         IconButton(onClick = {
                             val newPos = (currentPositionMs - 10000).coerceAtLeast(0L)
                             exoPlayer.seekTo(newPos)
@@ -515,7 +591,6 @@ fun ReaderPlayerScreen(
                             Icon(Icons.Default.Replay10, contentDescription = "-10s")
                         }
 
-                        // Big Play / Pause Central Button
                         IconButton(
                             onClick = {
                                 if (isPlaying) exoPlayer.pause() else exoPlayer.play()
@@ -533,7 +608,6 @@ fun ReaderPlayerScreen(
                             )
                         }
 
-                        // Forward 10s
                         IconButton(onClick = {
                             val newPos = (currentPositionMs + 10000).coerceAtMost(totalDurationMs)
                             exoPlayer.seekTo(newPos)
@@ -542,7 +616,6 @@ fun ReaderPlayerScreen(
                             Icon(Icons.Default.Forward10, contentDescription = "+10s")
                         }
 
-                        // Volume Boost Toggle
                         IconButton(onClick = { isVolumeSliderVisible = !isVolumeSliderVisible }) {
                             Icon(
                                 imageVector = if (volumeLevel > 1.0f) Icons.Default.VolumeUp else Icons.AutoMirrored.Filled.VolumeUp,
@@ -552,7 +625,7 @@ fun ReaderPlayerScreen(
                         }
                     }
 
-                    // Expandable Volume Boost Slider (up to 200%)
+                    // Volume Boost Slider (up to 200%)
                     AnimatedVisibility(visible = isVolumeSliderVisible) {
                         Column(modifier = Modifier.padding(top = 8.dp)) {
                             HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))
@@ -583,52 +656,119 @@ fun ReaderPlayerScreen(
         }
     }
 
-    // DICTIONARY DIALOG SHEET
+    // MULTI-DICTIONARY POPUP SHEET WITH LEITNER ADD BUTTON
     selectedWordForDictionary?.let { entry ->
         AlertDialog(
             onDismissRequest = { selectedWordForDictionary = null },
             icon = { Icon(Icons.Default.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
             title = {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
-                        Text(text = entry.word, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                        Text(text = "${entry.phonetic} • ${entry.type}", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(text = entry.word, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                            Text(text = "${entry.phonetic} • ${entry.type}", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                        }
+                        IconButton(onClick = {
+                            ttsEngine?.speak(entry.word, TextToSpeech.QUEUE_FLUSH, null, "DictTTS")
+                        }) {
+                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "تلفظ", tint = MaterialTheme.colorScheme.primary)
+                        }
                     }
-                    IconButton(onClick = {
-                        ttsEngine?.speak(entry.word, TextToSpeech.QUEUE_FLUSH, null, "DictTTS")
-                    }) {
-                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "تلفظ", tint = MaterialTheme.colorScheme.primary)
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // 3 Dictionaries Selector Tabs Row
+                    TabRow(
+                        selectedTabIndex = selectedDictTab,
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                        contentColor = MaterialTheme.colorScheme.primary
+                    ) {
+                        Tab(
+                            selected = selectedDictTab == 0,
+                            onClick = { selectedDictTab = 0 },
+                            text = { Text("فارسی 🇮🇷", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                        )
+                        Tab(
+                            selected = selectedDictTab == 1,
+                            onClick = { selectedDictTab = 1 },
+                            text = { Text("آکسفورد 🇬🇧", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                        )
+                        Tab(
+                            selected = selectedDictTab == 2,
+                            onClick = { selectedDictTab = 2 },
+                            text = { Text("کمبریج 🇬🇧", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                        )
                     }
                 }
             },
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    HorizontalDivider()
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Text(text = "معنی فارسی:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
-                    Text(text = entry.meaningPersian, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(text = "مثال کاربردی:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
+                    // Dictionary Content Based on Active Tab
+                    when (selectedDictTab) {
+                        0 -> {
+                            Text(text = "دیکشنری انگلیسی به فارسی:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(text = entry.meaningPersian, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                        }
+                        1 -> {
+                            Text(text = "Oxford English-English Dictionary:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(text = entry.definitionOxfordEn, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
+                        }
+                        2 -> {
+                            Text(text = "Cambridge Simple English Dictionary:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(text = entry.definitionCambridgeEn, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Text(text = "مثال کاربردی:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
                     Surface(
                         shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(10.dp)) {
-                            Text(text = entry.exampleEn, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary)
-                            Text(text = entry.exampleFa, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(text = entry.exampleEn, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary)
+                            Text(text = entry.exampleFa, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
             },
             confirmButton = {
-                Button(onClick = { selectedWordForDictionary = null }) {
-                    Text("متوجه شدم")
+                // ADD TO LEITNER BOX BUTTON IN DICTIONARY FOOTER
+                Button(
+                    onClick = {
+                        val leitnerWord = LeitnerWord(
+                            word = entry.word,
+                            phonetic = entry.phonetic,
+                            type = entry.type,
+                            meaningPersian = entry.meaningPersian,
+                            definitionEn = entry.definitionOxfordEn,
+                            exampleEn = entry.exampleEn,
+                            exampleFa = entry.exampleFa
+                        )
+                        val added = leitnerManager.addWord(leitnerWord)
+                        if (added) {
+                            Toast.makeText(context, "کلمه «${entry.word}» به جعبه لایتنر اضافه شد! 🎴✅", Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(context, "این کلمه قبلاً در جعبه لایتنر وجود دارد! ⚠️", Toast.LENGTH_SHORT).show()
+                        }
+                        selectedWordForDictionary = null
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(Icons.Default.Style, contentDescription = null)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("ثبت و افزودن به جعبه لایتنر 🎴", fontWeight = FontWeight.Bold)
                 }
             }
         )

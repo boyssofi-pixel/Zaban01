@@ -1,7 +1,9 @@
 package com.example.myapplication.ui.screens
 
+import android.speech.tts.TextToSpeech
+import android.widget.Toast
+import androidx.compose.animation.*
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -10,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,13 +23,17 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.data.Book
+import com.example.myapplication.data.LeitnerManager
+import com.example.myapplication.data.LeitnerWord
 import com.example.myapplication.viewmodel.BookViewModel
+import java.util.Locale
 
 // Data class for Top Section Tabs (زبانیار، زیبوک، زوم)
 data class TopTabItem(
@@ -59,6 +66,8 @@ fun HomeScreen(
     onBookClick: (String) -> Unit,
     viewModel: BookViewModel = viewModel()
 ) {
+    val context = LocalContext.current
+
     // Top Tab Selected State (Zaban Yar, ZBook, Zoom)
     var selectedTopTabId by remember { mutableStateOf("zabanyar") }
 
@@ -192,8 +201,233 @@ fun HomeScreen(
                 )
 
                 "explore" -> ExplorePlaceholder()
-                "leitner" -> LeitnerPlaceholder()
+                "leitner" -> LeitnerBoxScreen()
                 "chat" -> ChatPlaceholder()
+            }
+        }
+    }
+}
+
+// INTERACTIVE 5-BOX LEITNER SCREEN
+@Composable
+fun LeitnerBoxScreen() {
+    val context = LocalContext.current
+    val leitnerManager = remember { LeitnerManager(context) }
+    var words by remember { mutableStateOf(leitnerManager.getWords()) }
+
+    var ttsEngine by remember { mutableStateOf<TextToSpeech?>(null) }
+    LaunchedEffect(Unit) {
+        ttsEngine = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                ttsEngine?.language = Locale.ENGLISH
+            }
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose { ttsEngine?.shutdown() }
+    }
+
+    var activeReviewBoxIndex by remember { mutableIntStateOf(1) }
+    var activeWordIndex by remember { mutableIntStateOf(0) }
+    var isCardFlipped by remember { mutableStateOf(false) }
+
+    val currentBoxWords = remember(words, activeReviewBoxIndex) {
+        words.filter { it.boxIndex == activeReviewBoxIndex }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "جعبه لایتنر ۵ خانه‌ای زبان یار 🎴",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF0F172A)
+        )
+        Text(
+            text = "کلماتی که حین خواندن دروس لمس و ثبت کردید را مرور کنید.",
+            fontSize = 12.sp,
+            color = Color(0xFF64748B)
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // 5 Leitner Boxes Selector Row
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            items(5) { i ->
+                val boxNum = i + 1
+                val count = words.count { it.boxIndex == boxNum }
+                val isSelected = activeReviewBoxIndex == boxNum
+                Card(
+                    modifier = Modifier
+                        .clickable {
+                            activeReviewBoxIndex = boxNum
+                            activeWordIndex = 0
+                            isCardFlipped = false
+                        },
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSelected) Color(0xFF2563EB) else Color.White
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "خانه $boxNum",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isSelected) Color.White else Color(0xFF1E293B)
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "$count کلمه",
+                            fontSize = 11.sp,
+                            color = if (isSelected) Color.White.copy(alpha = 0.85f) else Color(0xFF64748B)
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        if (currentBoxWords.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color.White)
+                    .padding(20.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("🎉", fontSize = 48.sp)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "هیچ کلمه‌ای در خانه $activeReviewBoxIndex وجود ندارد!",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF1E293B)
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "حین خواندن دروس، با لمس کلمات و زدن دکمه «ثبت در لایتنر» کلمات جدید را اینجا مرور کنید.",
+                        fontSize = 12.sp,
+                        color = Color(0xFF64748B),
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        } else {
+            val activeWord = currentBoxWords[activeWordIndex.coerceIn(0, currentBoxWords.size - 1)]
+
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .clickable { isCardFlipped = !isCardFlipped },
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(shape = RoundedCornerShape(8.dp), color = Color(0xFFEFF6FF)) {
+                            Text(
+                                text = "کلمه ${activeWordIndex + 1} از ${currentBoxWords.size}",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF2563EB),
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                        IconButton(onClick = {
+                            ttsEngine?.speak(activeWord.word, TextToSpeech.QUEUE_FLUSH, null, "LeitnerTTS")
+                        }) {
+                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "تلفظ", tint = Color(0xFF2563EB))
+                        }
+                    }
+
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(text = activeWord.word, fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(text = "${activeWord.phonetic} • ${activeWord.type}", fontSize = 14.sp, color = Color(0xFF2563EB))
+
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        if (!isCardFlipped) {
+                            Text(
+                                text = "💡 (برای مشاهده معنی لمس کنید)",
+                                fontSize = 12.sp,
+                                color = Color(0xFF94A3B8)
+                            )
+                        } else {
+                            HorizontalDivider()
+                            Spacer(modifier = Modifier.height(14.dp))
+                            Text(text = "معنی فارسی:", fontSize = 11.sp, color = Color.Gray)
+                            Text(text = activeWord.meaningPersian, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF15803D))
+
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Text(text = activeWord.exampleEn, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
+                            Text(text = activeWord.exampleFa, fontSize = 11.sp, color = Color(0xFF64748B))
+                        }
+                    }
+
+                    if (isCardFlipped) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    leitnerManager.updateWordBox(activeWord.id, isCorrect = false)
+                                    words = leitnerManager.getWords()
+                                    isCardFlipped = false
+                                    Toast.makeText(context, "کلمه به خانه ۱ برگشت! 🔄", Toast.LENGTH_SHORT).show()
+                                },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("بلد نبودم ❌", color = Color.Red, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                            }
+
+                            Button(
+                                onClick = {
+                                    leitnerManager.updateWordBox(activeWord.id, isCorrect = true)
+                                    words = leitnerManager.getWords()
+                                    isCardFlipped = false
+                                    Toast.makeText(context, "عالی! کلمه ارتقا یافت ✅", Toast.LENGTH_SHORT).show()
+                                },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("بلد بودم ✅", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    } else {
+                        Spacer(modifier = Modifier.height(10.dp))
+                    }
+                }
             }
         }
     }
@@ -474,17 +708,6 @@ fun ExplorePlaceholder() {
             Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(48.dp), tint = Color(0xFF2563EB))
             Spacer(modifier = Modifier.height(12.dp))
             Text("بخش کاوش و جستجوی پیشرفته", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-        }
-    }
-}
-
-@Composable
-fun LeitnerPlaceholder() {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(Icons.Default.Style, contentDescription = null, modifier = Modifier.size(48.dp), tint = Color(0xFF059669))
-            Spacer(modifier = Modifier.height(12.dp))
-            Text("جعبه لایتنر و فلاش‌کارت‌های هوشمند", fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
