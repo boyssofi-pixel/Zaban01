@@ -2,7 +2,6 @@ package com.example.myapplication.ui.screens
 
 import android.speech.tts.TextToSpeech
 import android.widget.Toast
-import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -35,7 +34,7 @@ import com.example.myapplication.data.LeitnerWord
 import com.example.myapplication.viewmodel.BookViewModel
 import java.util.Locale
 
-// Data class for Top Section Tabs (زبانیار، زیبوک، زوم)
+// Data class for Top Section Tabs (زبانیار، آکادمیک، موضوعی)
 data class TopTabItem(
     val id: String,
     val title: String,
@@ -54,6 +53,7 @@ data class BottomNavItem(
 data class CategoryBookItem(
     val id: String,
     val title: String,
+    val subtitle: String = "",
     val coverEmoji: String,
     val coverBg: Color,
     val category: String,
@@ -66,9 +66,7 @@ fun HomeScreen(
     onBookClick: (String) -> Unit,
     viewModel: BookViewModel = viewModel()
 ) {
-    val context = LocalContext.current
-
-    // Top Tab Selected State (Zaban Yar, ZBook, Zoom)
+    // Top Tab Selected State (Zaban Yar, Academic, Topics)
     var selectedTopTabId by remember { mutableStateOf("zabanyar") }
 
     // Bottom Navigation Selected State (Home, Explore, Leitner, Chat)
@@ -76,8 +74,8 @@ fun HomeScreen(
 
     val topTabs = listOf(
         TopTabItem("zabanyar", "زبانیار", Icons.Default.School, Color(0xFF2563EB)),
-        TopTabItem("zbook", "زیبوک", Icons.Default.MenuBook, Color(0xFF059669)),
-        TopTabItem("zoom", "زوم", Icons.Default.OndemandVideo, Color(0xFFD97706))
+        TopTabItem("academic", "آکادمیک", Icons.Default.MenuBook, Color(0xFF059669)),
+        TopTabItem("topics", "موضوعی", Icons.Default.OndemandVideo, Color(0xFFD97706))
     )
 
     val bottomNavs = listOf(
@@ -103,7 +101,7 @@ fun HomeScreen(
                     .shadow(2.dp)
             ) {
                 Spacer(modifier = Modifier.height(8.dp))
-                // Top Tab Selector Bar (زبانیار، زیبوک، زوم)
+                // Top Tab Selector Bar (زبانیار، آکادمیک، موضوعی)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -433,7 +431,7 @@ fun LeitnerBoxScreen() {
     }
 }
 
-// MAIN HOME CONTENT WITH EDITOR'S PICK & CATEGORY CAROUSELS
+// MAIN HOME CONTENT WITH CUSTOM TAB CATEGORIES
 @Composable
 fun HomeMainContent(
     selectedTopTabId: String,
@@ -447,42 +445,58 @@ fun HomeMainContent(
     ) {
         when (selectedTopTabId) {
             "zabanyar" -> {
-                // Editor's Pick Horizontal Carousel
-                item {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = "انتخاب سردبیر",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF0F172A),
-                            modifier = Modifier.padding(horizontal = 20.dp)
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        LazyRow(
-                            contentPadding = PaddingValues(horizontal = 20.dp),
-                            horizontalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            items(editorPickItems) { item ->
-                                EditorPickCard(item = item)
-                            }
-                        }
-                    }
-                }
-
-                // Simple Stories Category
+                // 1. ZabanYar Categories (داستان ساده، پادکست، موسیقی، فیلم)
                 item {
                     CategoryCarouselSection(
-                        title = "داستان‌های ساده",
+                        title = "داستان ساده 📖",
                         items = simpleStoriesItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
                 }
 
-                // English Conversation Category (Main Courses)
+                item {
+                    CategoryCarouselSection(
+                        title = "پادکست 🎙️",
+                        items = podcastItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                item {
+                    CategoryCarouselSection(
+                        title = "موسیقی 🎵",
+                        items = musicItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                item {
+                    CategoryCarouselSection(
+                        title = "فیلم 🎬",
+                        items = movieItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                // Goal Oriented Categories Grid matching Screenshot 2
+                item {
+                    Column(modifier = Modifier.padding(horizontal = 20.dp)) {
+                        Text(
+                            text = "هدف شما از یادگیری چیست؟ 🎯",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A)
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        GoalCategoriesGrid()
+                    }
+                }
+
+                // Main Courses List (English for Life)
                 item {
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            text = "مکالمه زبان انگلیسی",
+                            text = "دوره اصلی مکالمه انگلیسی",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF0F172A),
@@ -501,84 +515,117 @@ fun HomeMainContent(
                 }
             }
 
-            "zbook" -> {
-                // ZBook Audiobooks & Novels Section
+            "academic" -> {
+                // 2. Academic Section (آکادمیک: آیلتس، تافل، ترمیک، گرامر)
                 item {
-                    Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-                        Text(
-                            text = "زیبوک - رمان‌های صوتی بین‌المللی 📚",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF059669)
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            items(zbookSampleItems) { item ->
-                                CategoryBookCard(item = item, onClick = { if (books.isNotEmpty()) onBookClick(books.first().id) })
-                            }
-                        }
-                    }
+                    CategoryCarouselSection(
+                        title = "آزمون آیلتس (IELTS) 🎓",
+                        items = ieltsItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                item {
+                    CategoryCarouselSection(
+                        title = "آزمون تافل (TOEFL) 🏛️",
+                        items = toeflItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                item {
+                    CategoryCarouselSection(
+                        title = "کتاب‌های ترمیک (Interchange & English File) 📚",
+                        items = termicItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                item {
+                    CategoryCarouselSection(
+                        title = "کتاب‌های گرامر (Grammar in Use) ✍️",
+                        items = grammarItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
                 }
             }
 
-            "zoom" -> {
-                // Zoom Short Educational Videos Section
+            "topics" -> {
+                // 3. Topics Section (موضوعی: انیمیشن، فیلم، موسیقی - عکس ۰۱)
                 item {
-                    Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-                        Text(
-                            text = "زوم - انیمیشن‌ها و ویدیوهای زبان 🎬",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFD97706)
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            items(zoomSampleItems) { item ->
-                                CategoryBookCard(item = item, onClick = { if (books.isNotEmpty()) onBookClick(books.first().id) })
-                            }
-                        }
-                    }
+                    CategoryCarouselSection(
+                        title = "انیمیشن 🐜",
+                        items = animationTopicItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                item {
+                    CategoryCarouselSection(
+                        title = "فیلم 🎥",
+                        items = movieTopicItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
+                item {
+                    CategoryCarouselSection(
+                        title = "موسیقی 🎶",
+                        items = musicTopicItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
                 }
             }
         }
     }
 }
 
-// EDITOR'S PICK BIG BANNER CARD
+// GOAL CATEGORIES GRID MATCHING SCREENSHOT 2
 @Composable
-fun EditorPickCard(item: CategoryBookItem) {
-    Card(
-        modifier = Modifier
-            .width(280.dp)
-            .height(160.dp),
-        shape = RoundedCornerShape(20.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+fun GoalCategoriesGrid() {
+    val goals = listOf(
+        Triple("Travel ✈️", "سفر و مهاجرت", Color(0xFFEFF6FF)),
+        Triple("Work 💼", "کسب و کار", Color(0xFFFEF3C7)),
+        Triple("Study 🎓", "تحصیل دانشگاهی", Color(0xFFECFDF5)),
+        Triple("Immigration 🏠", "اقامت و زندگی", Color(0xFFF3E8FF)),
+        Triple("Exam Prep 📝", "آمادگی آزمون", Color(0xFFFCE7F3)),
+        Triple("Culture 🌐", "فرهنگ و روابط", Color(0xFFE0F2FE))
+    )
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        for (i in goals.indices step 2) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                GoalCard(item = goals[i], modifier = Modifier.weight(1f))
+                if (i + 1 < goals.size) {
+                    GoalCard(item = goals[i + 1], modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GoalCard(
+    item: Triple<String, String, Color>,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = item.third,
+        modifier = modifier.height(64.dp)
     ) {
-        Box(
+        Row(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    brush = Brush.linearGradient(
-                        colors = listOf(item.coverBg, item.coverBg.copy(alpha = 0.7f))
-                    )
-                )
-                .padding(16.dp),
-            contentAlignment = Alignment.BottomStart
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text(text = item.coverEmoji, fontSize = 36.sp)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = item.title,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-                Text(
-                    text = item.category,
-                    fontSize = 12.sp,
-                    color = Color.White.copy(alpha = 0.85f)
-                )
+                Text(text = item.first, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
+                Text(text = item.second, fontSize = 11.sp, color = Color(0xFF64748B))
             }
         }
     }
@@ -594,12 +641,12 @@ fun CategoryCarouselSection(
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = title,
-            fontSize = 18.sp,
+            fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF0F172A),
             modifier = Modifier.padding(horizontal = 20.dp)
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
         LazyRow(
             contentPadding = PaddingValues(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -649,6 +696,14 @@ fun CategoryBookCard(
                 maxLines = 2,
                 lineHeight = 16.sp
             )
+            if (item.subtitle.isNotBlank()) {
+                Text(
+                    text = item.subtitle,
+                    fontSize = 10.sp,
+                    color = Color(0xFF64748B),
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }
@@ -723,26 +778,70 @@ fun ChatPlaceholder() {
     }
 }
 
-// SAMPLE SAMPLE DATA
-val editorPickItems = listOf(
-    CategoryBookItem("ed1", "داستان‌های واقعی 🏔", "⛰️", Color(0xFF1E3A8A), "کوهنوردی و ماجراجویی", "۱۰ بخش"),
-    CategoryBookItem("ed2", "اصطلاحات عامیانه 💬", "🗣️", Color(0xFF047857), "مکالمات روزمره انگلیسی", "۱۵ بخش")
-)
-
+// SAMPLE SAMPLE DATA DEFINITIONS
 val simpleStoriesItems = listOf(
-    CategoryBookItem("ss1", "داستان‌های بچگانه", "🧒", Color(0xFFF59E0B), "سطح مبتدی", "۸ بخش"),
-    CategoryBookItem("ss2", "داستان‌های مصور صوتی", "📖", Color(0xFF06B6D4), "مصور و جذاب", "۱۲ بخش"),
-    CategoryBookItem("ss3", "داستان‌های واقعی", "🌄", Color(0xFF6366F1), "ماجراجویی", "۱۰ بخش")
+    CategoryBookItem("ss1", "داستان‌های بچگانه", "سطح مبتدی", "🧒", Color(0xFFF59E0B), "داستان", "۸ بخش"),
+    CategoryBookItem("ss2", "داستان‌های مصور صوتی", "مصور و جذاب", "📖", Color(0xFF06B6D4), "داستان", "۱۲ بخش"),
+    CategoryBookItem("ss3", "داستان‌های واقعی", "ماجراجویی", "🌄", Color(0xFF6366F1), "داستان", "۱۰ بخش")
 )
 
-val zbookSampleItems = listOf(
-    CategoryBookItem("zb1", "شازده کوچولو", "👑", Color(0xFF059669), "رمان صوتی", "۲ ساعت"),
-    CategoryBookItem("zb2", "هری پاتر و سنگ جادو", "⚡", Color(0xFF7C3AED), "داستانی جذاب", "۴ ساعت"),
-    CategoryBookItem("zb3", "جزیره گنج", "🏴‍☠️", Color(0xFFD97706), "ماجراجویی", "۳ ساعت")
+val podcastItems = listOf(
+    CategoryBookItem("pod1", "پادکست 6 Minute English", "BBC Learning", "🎙️", Color(0xFF2563EB), "پادکست", "۱۵ دقیقه"),
+    CategoryBookItem("pod2", "پادکست 100-Word Stories", "داستان‌های ۱۰۰ واژه‌ای", "🎧", Color(0xFF059669), "پادکست", "۲۰ دقیقه"),
+    CategoryBookItem("pod3", "پادکست ESL Podcast", "مکالمه روانی", "📻", Color(0xFFD97706), "پادکست", "۲۵ دقیقه")
 )
 
-val zoomSampleItems = listOf(
-    CategoryBookItem("zm1", "انیمیشن انکانتو", "✨", Color(0xFFD97706), "فیلم و زیرنویس", "۴۵ دقیقه"),
-    CategoryBookItem("zm2", "مستند حیات وحش", "🦁", Color(0xFF0284C7), "ویدیو آموزشی", "۳۰ دقیقه"),
-    CategoryBookItem("zm3", "مکالمه در فرودگاه", "✈️", Color(0xFF059669), "فیلم کاربردی", "۱۵ دقیقه")
+val musicItems = listOf(
+    CategoryBookItem("m1", "ترانه‌های عاشقانه آکوستیک", "Pop Music", "🎶", Color(0xFFEC4899), "موسیقی", "۴۵ دقیقه"),
+    CategoryBookItem("m2", "موزیک با لیریکس انگلیسی", "Sing along", "🎤", Color(0xFF8B5CF6), "موسیقی", "۳۰ دقیقه"),
+    CategoryBookItem("m3", "ترانه‌های انیمیشن‌های دیزنی", "Disney Songs", "✨", Color(0xFF3B82F6), "موسیقی", "۴۰ دقیقه")
+)
+
+val movieItems = listOf(
+    CategoryBookItem("mov1", "فیلم سکانس‌های کاربردی", "Movie Scenes", "🎥", Color(0xFFEF4444), "فیلم", "۵۰ دقیقه"),
+    CategoryBookItem("mov2", "انیمیشن با زیرنویس انگلیسی", "Animations", "🍿", Color(0xFFF59E0B), "فیلم", "۱ ساعت"),
+    CategoryBookItem("mov3", "سریال‌های کوتاه آموزشی", "TV Series", "📺", Color(0xFF10B981), "فیلم", "۴۵ دقیقه")
+)
+
+// ACADEMIC TAB SAMPLE ITEMS
+val ieltsItems = listOf(
+    CategoryBookItem("ielts1", "IELTS Cambridge 18", "تست‌های آیلتس", "🎓", Color(0xFF1D4ED8), "آیلتس", "آزمونی"),
+    CategoryBookItem("ielts2", "IELTS Trainer 2", "راهنمای آیلتس", "📘", Color(0xFF0369A1), "آیلتس", "آزمونی"),
+    CategoryBookItem("ielts3", "IELTS Speaking Success", "مکالمه آیلتس", "🗣️", Color(0xFF15803D), "آیلتس", "آزمونی")
+)
+
+val toeflItems = listOf(
+    CategoryBookItem("tof1", "Official TOEFL iBT", "کتاب رسمی تافل", "🏛️", Color(0xFF7E22CE), "تافل", "آزمونی"),
+    CategoryBookItem("tof2", "Barron's TOEFL iBT", "راهنمای بارونز", "📚", Color(0xFFB45309), "تافل", "آزمونی")
+)
+
+val termicItems = listOf(
+    CategoryBookItem("term1", "Interchange Intro", "سطح مبتدی", "📘", Color(0xFF0284C7), "ترمیک", "دانشگاهی"),
+    CategoryBookItem("term2", "Interchange Level 1", "سطح متوسط", "📗", Color(0xFF059669), "ترمیک", "دانشگاهی"),
+    CategoryBookItem("term3", "American English File 1", "ویرایش سوم", "📙", Color(0xFFD97706), "ترمیک", "دانشگاهی")
+)
+
+val grammarItems = listOf(
+    CategoryBookItem("gram1", "Basic Grammar in Use", "گرامر پایه", "✍️", Color(0xFF2563EB), "گرامر", "آموزشی"),
+    CategoryBookItem("gram2", "English Grammar in Use", "سطح متوسط", "📖", Color(0xFF059669), "گرامر", "آموزشی"),
+    CategoryBookItem("gram3", "Advanced Grammar in Use", "سطح پیشرفته", "🎓", Color(0xFF7C3AED), "گرامر", "آموزشی")
+)
+
+// TOPICS TAB SAMPLE ITEMS MATCHING SCREENSHOT 1 (عکس ۰۱)
+val animationTopicItems = listOf(
+    CategoryBookItem("anim1", "مورچه‌ای به نام زی 🐜", "Antz", "🐜", Color(0xFFB45309), "انیمیشن", "۱ ساعت"),
+    CategoryBookItem("anim2", "پرندگان خشمگین 🐦", "Angry Birds", "😡", Color(0xFFDC2626), "انیمیشن", "۱.۵ ساعت"),
+    CategoryBookItem("anim3", "دوزیشتان 🐸", "Amphibia", "🐸", Color(0xFF15803D), "انیمیشن", "۴۵ دقیقه")
+)
+
+val movieTopicItems = listOf(
+    CategoryBookItem("movt1", "بازی مرکب 🦑", "Squid Game", "🦑", Color(0xFF991B1B), "فیلم", "سریل"),
+    CategoryBookItem("movt2", "هیولایی فرا می‌خواند 👹", "A Monster Calls", "👹", Color(0xFF374151), "فیلم", "سینمایی"),
+    CategoryBookItem("movt3", "خانه پدر 🥊", "Daddy's Home", "🥊", Color(0xFF1E40AF), "فیلم", "کمدی")
+)
+
+val musicTopicItems = listOf(
+    CategoryBookItem("must1", "فرانک سیناترا 🎩", "Frank Sinatra", "🎩", Color(0xFF1F2937), "موسیقی", "آلبوم"),
+    CategoryBookItem("must2", "جیمز آرتور 🎸", "James Arthur", "🎸", Color(0xFF4B5563), "موسیقی", "تک‌آهنگ"),
+    CategoryBookItem("must3", "لئونارد کوهن 🎙️", "Leonard Cohen", "🎙️", Color(0xFF1E3A8A), "موسیقی", "کلاسیک")
 )
