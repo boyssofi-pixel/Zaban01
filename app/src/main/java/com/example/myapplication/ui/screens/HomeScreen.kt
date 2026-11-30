@@ -49,7 +49,7 @@ data class BottomNavItem(
     val icon: ImageVector
 )
 
-// Professional Book Poster Item
+// Professional 3D Book Poster Item
 data class CategoryBookItem(
     val id: String,
     val title: String,
@@ -388,7 +388,7 @@ fun LeitnerBoxScreen() {
 
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(text = activeWord.exampleEn, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                            Text(text = activeWord.exampleFa, fontSize = 12.sp, color = Color(0xFF64748B))
+                            Text(text = activeWord.exampleFa, fontSize = 11.sp, color = Color(0xFF64748B))
                         }
                     }
 
@@ -503,7 +503,15 @@ fun HomeMainContent(
             }
 
             "academic" -> {
-                // 2. Academic Section (آکادمیک: آیلتس، تافل، ترمیک، گرامر)
+                // 2. Academic Section with Interchange 4th Edition Books (Intro, 1, 2, 3)
+                item {
+                    ProfessionalBookCarouselSection(
+                        title = "مجموعه کتاب‌های Interchange (ویرایش چهارم) 📘",
+                        items = interchangeItems,
+                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
+                    )
+                }
+
                 item {
                     ProfessionalBookCarouselSection(
                         title = "آزمون آیلتس (IELTS) 🎓",
@@ -516,14 +524,6 @@ fun HomeMainContent(
                     ProfessionalBookCarouselSection(
                         title = "آزمون تافل (TOEFL) 🏛️",
                         items = toeflItems,
-                        onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
-                    )
-                }
-
-                item {
-                    ProfessionalBookCarouselSection(
-                        title = "کتاب‌های ترمیک (Interchange & English File) 📚",
-                        items = termicItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
                 }
@@ -665,7 +665,7 @@ fun ProfessionalBookCarouselSection(
     }
 }
 
-// REALISTIC PROFESSIONAL BOOK COVER CARD (NO MORE PLAIN ICON FRAMES)
+// REALISTIC PROFESSIONAL BOOK COVER CARD WITH 3D SPINE EFFECT
 @Composable
 fun ProfessionalBookCard(
     item: CategoryBookItem,
@@ -702,7 +702,7 @@ fun ProfessionalBookCard(
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(10.dp)
-                        .background(Color.Black.copy(alpha = 0.2f))
+                        .background(Color.Black.copy(alpha = 0.25f))
                         .align(Alignment.CenterStart)
                 )
 
@@ -852,7 +852,14 @@ val movieItems = listOf(
     CategoryBookItem("mov3", "سریال‌های کوتاه آموزشی", "TV Series", "📺", Color(0xFF10B981), Color(0xFF059669), "فیلم", "۴۵ دقیقه")
 )
 
-// ACADEMIC TAB SAMPLE ITEMS
+// ACADEMIC TAB SAMPLE ITEMS - INTERCHANGE 4TH EDITION (INTRO, 1, 2, 3) MATCHING USER IMAGE
+val interchangeItems = listOf(
+    CategoryBookItem("int_intro", "Interchange Intro", "Fourth Edition", "📙", Color(0xFFF59E0B), Color(0xFFD97706), "آکادمیک", "مبتدی"),
+    CategoryBookItem("int_1", "Interchange 1", "Fourth Edition", "📕", Color(0xFFDC2626), Color(0xFF991B1B), "آکادمیک", "پایه"),
+    CategoryBookItem("int_2", "Interchange 2", "Fourth Edition", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "آکادمیک", "متوسط"),
+    CategoryBookItem("int_3", "Interchange 3", "Fourth Edition", "📗", Color(0xFF15803D), Color(0xFF166534), "آکادمیک", "پیشرفته")
+)
+
 val ieltsItems = listOf(
     CategoryBookItem("ielts1", "IELTS Cambridge 18", "تست‌های آیلتس", "🎓", Color(0xFF1D4ED8), Color(0xFF1E40AF), "آیلتس", "آزمونی"),
     CategoryBookItem("ielts2", "IELTS Trainer 2", "راهنمای آیلتس", "📘", Color(0xFF0369A1), Color(0xFF0284C7), "آیلتس", "آزمونی"),
@@ -862,12 +869,6 @@ val ieltsItems = listOf(
 val toeflItems = listOf(
     CategoryBookItem("tof1", "Official TOEFL iBT", "کتاب رسمی تافل", "🏛️", Color(0xFF7E22CE), Color(0xFF6B21A8), "تافل", "آزمونی"),
     CategoryBookItem("tof2", "Barron's TOEFL iBT", "راهنمای بارونز", "📚", Color(0xFFB45309), Color(0xFF92400E), "تافل", "آزمونی")
-)
-
-val termicItems = listOf(
-    CategoryBookItem("term1", "Interchange Intro", "سطح مبتدی", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "ترمیک", "دانشگاهی"),
-    CategoryBookItem("term2", "Interchange Level 1", "سطح متوسط", "📗", Color(0xFF059669), Color(0xFF047857), "ترمیک", "دانشگاهی"),
-    CategoryBookItem("term3", "American English File 1", "ویرایش سوم", "📙", Color(0xFFD97706), Color(0xFFB45309), "ترمیک", "دانشگاهی")
 )
 
 val grammarItems = listOf(
