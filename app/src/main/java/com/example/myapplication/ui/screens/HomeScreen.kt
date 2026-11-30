@@ -49,7 +49,7 @@ data class BottomNavItem(
     val icon: ImageVector
 )
 
-// Sample Book Cover Item for Categories
+// Sample 3D Book Poster Cover Item
 data class CategoryBookItem(
     val id: String,
     val title: String,
@@ -431,7 +431,7 @@ fun LeitnerBoxScreen() {
     }
 }
 
-// MAIN HOME CONTENT WITH CUSTOM TAB CATEGORIES
+// MAIN HOME CONTENT WITH REORGANIZED TABS & 3D SHADOWED CARDS
 @Composable
 fun HomeMainContent(
     selectedTopTabId: String,
@@ -447,49 +447,35 @@ fun HomeMainContent(
             "zabanyar" -> {
                 // 1. ZabanYar Categories (داستان ساده، پادکست، موسیقی، فیلم)
                 item {
-                    CategoryCarouselSection(
-                        title = "داستان ساده 📖",
+                    ThreeDCategoryCarouselSection(
+                        title = "داستان‌های ساده 📖",
                         items = simpleStoriesItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
                 }
 
                 item {
-                    CategoryCarouselSection(
-                        title = "پادکست 🎙️",
+                    ThreeDCategoryCarouselSection(
+                        title = "پادکست‌ها 🎙️",
                         items = podcastItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
                 }
 
                 item {
-                    CategoryCarouselSection(
-                        title = "موسیقی 🎵",
+                    ThreeDCategoryCarouselSection(
+                        title = "موسیقی و ترانه‌ها 🎵",
                         items = musicItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
                 }
 
                 item {
-                    CategoryCarouselSection(
-                        title = "فیلم 🎬",
+                    ThreeDCategoryCarouselSection(
+                        title = "فیلم و انیمیشن 🎬",
                         items = movieItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
-                }
-
-                // Goal Oriented Categories Grid matching Screenshot 2
-                item {
-                    Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-                        Text(
-                            text = "هدف شما از یادگیری چیست؟ 🎯",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF0F172A)
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        GoalCategoriesGrid()
-                    }
                 }
 
                 // Main Courses List (English for Life)
@@ -508,7 +494,7 @@ fun HomeMainContent(
                             verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             books.forEach { book ->
-                                MainCourseCard(book = book, onClick = { onBookClick(book.id) })
+                                ThreeDMainCourseCard(book = book, onClick = { onBookClick(book.id) })
                             }
                         }
                     }
@@ -518,7 +504,7 @@ fun HomeMainContent(
             "academic" -> {
                 // 2. Academic Section (آکادمیک: آیلتس، تافل، ترمیک، گرامر)
                 item {
-                    CategoryCarouselSection(
+                    ThreeDCategoryCarouselSection(
                         title = "آزمون آیلتس (IELTS) 🎓",
                         items = ieltsItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
@@ -526,7 +512,7 @@ fun HomeMainContent(
                 }
 
                 item {
-                    CategoryCarouselSection(
+                    ThreeDCategoryCarouselSection(
                         title = "آزمون تافل (TOEFL) 🏛️",
                         items = toeflItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
@@ -534,7 +520,7 @@ fun HomeMainContent(
                 }
 
                 item {
-                    CategoryCarouselSection(
+                    ThreeDCategoryCarouselSection(
                         title = "کتاب‌های ترمیک (Interchange & English File) 📚",
                         items = termicItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
@@ -542,7 +528,7 @@ fun HomeMainContent(
                 }
 
                 item {
-                    CategoryCarouselSection(
+                    ThreeDCategoryCarouselSection(
                         title = "کتاب‌های گرامر (Grammar in Use) ✍️",
                         items = grammarItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
@@ -551,26 +537,39 @@ fun HomeMainContent(
             }
 
             "topics" -> {
-                // 3. Topics Section (موضوعی: انیمیشن، فیلم، موسیقی - عکس ۰۱)
+                // 3. Topics Section (موضوعی: اهداف عکس ۱ + انیمیشن/فیلم عکس ۲)
                 item {
-                    CategoryCarouselSection(
-                        title = "انیمیشن 🐜",
+                    Column(modifier = Modifier.padding(horizontal = 20.dp)) {
+                        Text(
+                            text = "دسته‌بندی‌های موضوعی (بر اساس هدف شما) 🎯",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A)
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        GoalCategoriesGrid()
+                    }
+                }
+
+                item {
+                    ThreeDCategoryCarouselSection(
+                        title = "انیمیشن‌ها 🐜",
                         items = animationTopicItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
                 }
 
                 item {
-                    CategoryCarouselSection(
-                        title = "فیلم 🎥",
+                    ThreeDCategoryCarouselSection(
+                        title = "فیلم‌ها و سریال‌ها 🎥",
                         items = movieTopicItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
                 }
 
                 item {
-                    CategoryCarouselSection(
-                        title = "موسیقی 🎶",
+                    ThreeDCategoryCarouselSection(
+                        title = "موسیقی و خوانندگان 🎶",
                         items = musicTopicItems,
                         onItemClick = { if (books.isNotEmpty()) onBookClick(books.first().id) }
                     )
@@ -580,16 +579,20 @@ fun HomeMainContent(
     }
 }
 
-// GOAL CATEGORIES GRID MATCHING SCREENSHOT 2
+// GOAL CATEGORIES GRID MATCHING SCREENSHOT 1 (عکس ۰۱)
 @Composable
 fun GoalCategoriesGrid() {
     val goals = listOf(
-        Triple("Travel ✈️", "سفر و مهاجرت", Color(0xFFEFF6FF)),
-        Triple("Work 💼", "کسب و کار", Color(0xFFFEF3C7)),
-        Triple("Study 🎓", "تحصیل دانشگاهی", Color(0xFFECFDF5)),
-        Triple("Immigration 🏠", "اقامت و زندگی", Color(0xFFF3E8FF)),
-        Triple("Exam Prep 📝", "آمادگی آزمون", Color(0xFFFCE7F3)),
-        Triple("Culture 🌐", "فرهنگ و روابط", Color(0xFFE0F2FE))
+        Triple("Travel ✈️", "سفر و گردشگری", Color(0xFFEFF6FF)),
+        Triple("Work 💼", "کسب و کار و شغل", Color(0xFFFEF3C7)),
+        Triple("Study 🎓", "تحصیلات دانشگاهی", Color(0xFFECFDF5)),
+        Triple("Immigration 🏠", "مهاجرت و زندگی", Color(0xFFF3E8FF)),
+        Triple("Social 👥", "روابط اجتماعی", Color(0xFFE0F2FE)),
+        Triple("Business 📈", "تجارت و سرمایه", Color(0xFFFCE7F3)),
+        Triple("Exam Prep 📝", "آمادگی آزمون‌ها", Color(0xFFFFF7ED)),
+        Triple("Culture 🌐", "فرهنگ و زبان", Color(0xFFF0FDF4)),
+        Triple("Personal Growth 💗", "رشد فردی", Color(0xFFFDF2F8)),
+        Triple("Academic Research 🔬", "پژوهش‌های علمی", Color(0xFFF1F5F9))
     )
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -598,9 +601,9 @@ fun GoalCategoriesGrid() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                GoalCard(item = goals[i], modifier = Modifier.weight(1f))
+                ThreeDGoalCard(item = goals[i], modifier = Modifier.weight(1f))
                 if (i + 1 < goals.size) {
-                    GoalCard(item = goals[i + 1], modifier = Modifier.weight(1f))
+                    ThreeDGoalCard(item = goals[i + 1], modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -608,14 +611,16 @@ fun GoalCategoriesGrid() {
 }
 
 @Composable
-fun GoalCard(
+fun ThreeDGoalCard(
     item: Triple<String, String, Color>,
     modifier: Modifier = Modifier
 ) {
-    Surface(
+    Card(
+        modifier = modifier
+            .height(68.dp)
+            .shadow(4.dp, shape = RoundedCornerShape(16.dp)),
         shape = RoundedCornerShape(16.dp),
-        color = item.third,
-        modifier = modifier.height(64.dp)
+        colors = CardDefaults.cardColors(containerColor = item.third)
     ) {
         Row(
             modifier = Modifier
@@ -625,15 +630,16 @@ fun GoalCard(
         ) {
             Column {
                 Text(text = item.first, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
+                Spacer(modifier = Modifier.height(2.dp))
                 Text(text = item.second, fontSize = 11.sp, color = Color(0xFF64748B))
             }
         }
     }
 }
 
-// CATEGORY CAROUSEL SECTION
+// 3D CATEGORY CAROUSEL SECTION
 @Composable
-fun CategoryCarouselSection(
+fun ThreeDCategoryCarouselSection(
     title: String,
     items: List<CategoryBookItem>,
     onItemClick: () -> Unit
@@ -649,54 +655,76 @@ fun CategoryCarouselSection(
         Spacer(modifier = Modifier.height(10.dp))
         LazyRow(
             contentPadding = PaddingValues(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(items) { item ->
-                CategoryBookCard(item = item, onClick = onItemClick)
+                ThreeDCategoryBookCard(item = item, onClick = onItemClick)
             }
         }
     }
 }
 
-// CATEGORY BOOK COVER CARD
+// 3D SHADOWED BOOK COVER POSTER CARD
 @Composable
-fun CategoryBookCard(
+fun ThreeDCategoryBookCard(
     item: CategoryBookItem,
     onClick: () -> Unit
 ) {
     Card(
         modifier = Modifier
-            .width(140.dp)
+            .width(148.dp)
+            .padding(vertical = 4.dp)
+            .shadow(8.dp, shape = RoundedCornerShape(18.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
         Column(
             modifier = Modifier.padding(10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Realistic 3D Poster Canvas with Gradient Overlay
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(110.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(item.coverBg),
+                    .height(120.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(item.coverBg, item.coverBg.copy(alpha = 0.75f))
+                        )
+                    ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = item.coverEmoji, fontSize = 42.sp)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(text = item.coverEmoji, fontSize = 44.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = Color.Black.copy(alpha = 0.25f)
+                    ) {
+                        Text(
+                            text = item.category,
+                            fontSize = 9.sp,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = item.title,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1E293B),
+                color = Color(0xFF0F172A),
                 textAlign = TextAlign.Center,
                 maxLines = 2,
-                lineHeight = 16.sp
+                lineHeight = 17.sp
             )
             if (item.subtitle.isNotBlank()) {
+                Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = item.subtitle,
                     fontSize = 10.sp,
@@ -708,39 +736,39 @@ fun CategoryBookCard(
     }
 }
 
-// MAIN COURSE CARD
+// 3D MAIN COURSE CARD
 @Composable
-fun MainCourseCard(
+fun ThreeDMainCourseCard(
     book: Book,
     onClick: () -> Unit
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .shadow(6.dp, shape = RoundedCornerShape(20.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(64.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .size(68.dp)
+                    .clip(RoundedCornerShape(16.dp))
                     .background(Color(0xFFEFF6FF)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = book.coverEmoji, fontSize = 32.sp)
+                Text(text = book.coverEmoji, fontSize = 36.sp)
             }
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = book.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(text = book.author, fontSize = 12.sp, color = Color(0xFF64748B))
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Surface(shape = RoundedCornerShape(6.dp), color = Color(0xFFE0F2FE)) {
                         Text(text = book.level, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0369A1), modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
