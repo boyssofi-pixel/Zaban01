@@ -1,13 +1,14 @@
 ﻿[
   {
-    "id": "efl_master_book",
-    "title": "English for Life - Lesson 01 (درس اول)",
+    "id": "efl_master_book_01",
+    "title": "English for Life - Book 01 (کتاب اول)",
     "author": "Oxford English Series (Tom Hutchinson)",
-    "description": "درس اول از مجموعه انگلیسی برای زندگی شامل ۲ بخش صوتی به همراه زیرنویس‌های هماهنگ‌شده.",
+    "description": "کتاب اول از مجموعه آموزشی انگلیسی برای زندگی شامل دروس و فایل‌های صوتی با کیفیت به همراه زیرنویس‌های هماهنگ‌شده SRT.",
     "coverEmoji": "📘",
+    "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/book01.jpg",
     "level": "مبتدی (A1)",
     "category": "دوره اصلی",
-    "totalTime": "درس ۱ (۲ بخش صوتی)",
+    "totalTime": "کتاب ۱ (درس ۱ - ۹ تراک صوتی)",
     "chapters": [
       {
         "id": "tr_1_06",
@@ -16,7 +17,8 @@
         "content": "1.5.1. What's your mobile number, Lucy?\nIt's 0, 7, 2, 6, 1, double 4, double 8, 3, 0, 2.\nWhat's your phone number, Peter?\nIt's 0, 2, 0, 9, 1, 4, 6, 7, double 3.\n3. What's your number, Russell?\nMy mobile, yes. It's 0, 7, 9, 3, 0, double 5, double 7, 3, 2, 4.\nWhat's your phone number, Melanie?\nIt's 0, 1, 6, 3, 4, 8, 1, double 0, 5, 2.",
         "contentPersian": "شماره موبایلت چنده لوسی؟\nشماره من ۰۷۲۶۱۴۴۸۸۳۰۲ است.\nشماره تلفنت چنده پیتر؟\nشماره من ۰۲۰۹۱۴۶۷۳۳ است.\nشماره تو چنده راسل؟\nموبایلم؟ بله. ۰۷۹۳۰۵۵۷۷۳۲۴ است.\nشماره تلفنت چنده ملانی؟\n۰۱۶۳۴۸۱۰۰۵۲ است.",
         "coverEmoji": "📱",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/audio/00/tr_1_06.mp3",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-06-Traccia%206.mp3",
         "assetAudioPath": null,
         "audioDuration": "1:13"
       },
@@ -27,10 +29,107 @@
         "content": "6.1 His name's Ryan, her name's Cindy, their surname is Gascal.\nThis is their dog, its name is Rover.\nThis is our son, his name's Russell.\nThis is our daughter, her name's Melanie.",
         "contentPersian": "اسم او رایان است، اسم او سیندی است، فامیلشان گاسکال است.\nاین سگ آنهاست، اسمش روور است.\nاین پسر ماست، اسمش راسل است.\nاین دختر ماست، اسمش ملانی است.",
         "coverEmoji": "👨‍👩‍👧‍👦",
-        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/audio/00/tr_1_22.mp3",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-22-Traccia%2022.mp3",
         "assetAudioPath": null,
         "audioDuration": "0:30"
+      },
+      {
+        "id": "tr_1_34",
+        "title": "Track 34 - Days of the Week",
+        "titlePersian": "بخش ۳۴ - روزهای هفته",
+        "content": "Lesson 1. Page 6. Exercise 1. Days of the week.\nMonday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+        "contentPersian": "درس ۱. صفحه ۶. تمرین ۱. روزهای هفته.\nدوشنبه، سه‌شنبه، چهارشنبه، پنج‌شنبه، جمعه، شنبه، یک‌شنبه.",
+        "coverEmoji": "📅",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-34-Traccia%2034.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:32"
+      },
+      {
+        "id": "tr_1_47",
+        "title": "Track 47 - Personal Questions",
+        "titlePersian": "بخش ۴۷ - سوالات شخصی",
+        "content": "What's your name? My name's Sarah.\nWhere are you from? I'm from England.",
+        "contentPersian": "اسم شما چیست؟ اسم من سارا است.\nاهل کجا هستید؟ من اهل انگلستان هستم.",
+        "coverEmoji": "🗣️",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-47-Traccia%2047.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:25"
+      },
+      {
+        "id": "tr_1_52",
+        "title": "Track 52 - At the Café",
+        "titlePersian": "بخش ۵۲ - در کافه",
+        "content": "Hello. Can I help you?\nA cup of coffee, please.\nHere you are. Thank you.",
+        "contentPersian": "سلام. چطور می‌توانم کمکتان کنم؟\nیک فنجان قهوه، لطفا.\nبفرمایید. متشکرم.",
+        "coverEmoji": "☕",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-52-Traccia%2052.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:28"
+      },
+      {
+        "id": "tr_1_53",
+        "title": "Track 53 - Prices & Tea",
+        "titlePersian": "بخش ۵۳ - قیمت‌ها و چای",
+        "content": "How much is a cup of tea?\nOne pound fifty, please.\nHere you are. Thank you.",
+        "contentPersian": "قیمت یک فنجان چای چقدر است؟\nیک پوند و پنجاه پنس، لطفا.\nبفرمایید. متشکرم.",
+        "coverEmoji": "🍵",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-53-Traccia%2053.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:26"
+      },
+      {
+        "id": "tr_1_64",
+        "title": "Track 64 - The Alphabet",
+        "titlePersian": "بخش ۶۴ - حروف الفبا",
+        "content": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.\nHow do you spell your name? S-A-R-A-H.",
+        "contentPersian": "حروف الفبای انگلیسی A تا Z.\nاسمتان را چطور هجی می‌کنید؟ اس-آ-آر-آ-اچ.",
+        "coverEmoji": "🔤",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-64-Traccia%2064.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:40"
+      },
+      {
+        "id": "tr_1_65",
+        "title": "Track 65 - Spelling Practice",
+        "titlePersian": "بخش ۶۵ - تمرین هجی",
+        "content": "Can you spell your surname, please?\nYes, H-U-T-C-H-I-N-S-O-N.\nThank you.",
+        "contentPersian": "می‌توانید نام خانوادگی خود را هجی کنید؟\nبله، H-U-T-C-H-I-N-S-O-N.\nمتشکرم.",
+        "coverEmoji": "✍️",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-65-Traccia%2065.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:35"
+      },
+      {
+        "id": "tr_1_66",
+        "title": "Track 66 - Meeting People",
+        "titlePersian": "بخش ۶۶ - آشنایی با افراد",
+        "content": "Hello, I'm Mark Johnson. Nice to meet you, Mark.\nWhat's your phone number? It's 07890 123456.",
+        "contentPersian": "سلام، من مارک جانسون هستم. از دیدنتان خوشوقتم مارک.\nشماره تلفنتان چیست؟ ۰۷۸۹۰۱۲۳۴۵۶ است.",
+        "coverEmoji": "🤝",
+        "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/book01-01.jpg",
+        "audioUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/Book%2001/01/1-66-Traccia%2066.mp3",
+        "assetAudioPath": null,
+        "audioDuration": "0:38"
       }
     ]
+  },
+  {
+    "id": "efl_master_book_02",
+    "title": "English for Life - Book 02 (کتاب دوم)",
+    "author": "Oxford English Series (Tom Hutchinson)",
+    "description": "کتاب دوم از مجموعه آموزشی انگلیسی برای زندگی شامل مکالمات کاربردی و واژگان سطح متوسط.",
+    "coverEmoji": "📕",
+    "coverImageUrl": "https://raw.githubusercontent.com/boyssofi-pixel/Zaban01/main/ELF/book02.jpg",
+    "level": "مبتدی (A2)",
+    "category": "دوره اصلی",
+    "totalTime": "کتاب ۲ (آماده افزودن فایل‌ها)",
+    "chapters": []
   }
 ]

@@ -17,6 +17,7 @@ data class Chapter(
     val content: String,
     val contentPersian: String = "",
     val coverEmoji: String = "🎧",
+    val coverImageUrl: String? = null,
     val audioUrl: String, // Online MP3 URL for streaming/downloading
     val assetAudioPath: String? = null, // Asset fallback
     val audioDuration: String
@@ -28,6 +29,7 @@ data class Book(
     val author: String,
     val description: String,
     val coverEmoji: String,
+    val coverImageUrl: String? = null,
     val level: String,
     val category: String,
     val totalTime: String,
