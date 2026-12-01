@@ -61,79 +61,73 @@ data class CategoryBookItem(
     val duration: String
 )
 
-// SAMPLE SAMPLE DATA DEFINITIONS (PROFESSIONAL BOOK POSTERS)
+// SAMPLE SAMPLE DATA DEFINITIONS (MATCHING COLORFUL ENGLISH LEARNING RESOURCE CATALOG)
 val simpleStoriesItems = listOf(
-    CategoryBookItem("ss1", "داستان‌های بچگانه", "سطح مبتدی", "🧒", Color(0xFFF59E0B), Color(0xFFD97706), "داستان", "۸ بخش"),
-    CategoryBookItem("ss2", "داستان‌های مصور صوتی", "مصور و جذاب", "📖", Color(0xFF06B6D4), Color(0xFF0891B2), "داستان", "۱۲ بخش"),
-    CategoryBookItem("ss3", "داستان‌های واقعی", "ماجراجویی", "🌄", Color(0xFF6366F1), Color(0xFF4F46E5), "داستان", "۱۰ بخش")
+    CategoryBookItem("ss1", "Children Stories", "Beginner Level", "🏰", Color(0xFF1E3A8A), Color(0xFF3B82F6), "داستان", "۸ بخش"),
+    CategoryBookItem("ss2", "Cartoon Stories", "Audio Comic", "💥", Color(0xFF991B1B), Color(0xFFEF4444), "داستان", "۱۲ بخش"),
+    CategoryBookItem("ss3", "Real Stories", "Adventure", "🧭", Color(0xFF065F46), Color(0xFF10B981), "داستان", "۱۰ بخش")
 )
 
 val podcastItems = listOf(
-    CategoryBookItem("pod1", "پادکست 6 Minute English", "BBC Learning", "🎙️", Color(0xFF2563EB), Color(0xFF1D4ED8), "پادکست", "۱۵ دقیقه"),
-    CategoryBookItem("pod2", "پادکست 100-Word Stories", "داستان‌های ۱۰۰ واژه‌ای", "🎧", Color(0xFF059669), Color(0xFF047857), "پادکست", "۲۰ دقیقه"),
-    CategoryBookItem("pod3", "پادکست ESL Podcast", "مکالمه روانی", "📻", Color(0xFFD97706), Color(0xFFB45309), "پادکست", "۲۵ دقیقه")
+    CategoryBookItem("pod1", "6 Minute English", "BBC Learning", "🎙️", Color(0xFF1E293B), Color(0xFF3B82F6), "پادکست", "۱۵ دقیقه"),
+    CategoryBookItem("pod2", "100-Word Stories", "Short Stories", "🎧", Color(0xFF0F172A), Color(0xFF6366F1), "پادکست", "۲۰ دقیقه"),
+    CategoryBookItem("pod3", "ESL Podcast", "Real Speech", "📻", Color(0xFF881337), Color(0xFFF43F5E), "پادکست", "۲۵ دقیقه")
 )
 
 val musicItems = listOf(
-    CategoryBookItem("m1", "ترانه‌های عاشقانه آکوستیک", "Pop Music", "🎶", Color(0xFFEC4899), Color(0xFFDB2777), "موسیقی", "۴۵ دقیقه"),
-    CategoryBookItem("m2", "موزیک با لیریکس انگلیسی", "Sing along", "🎤", Color(0xFF8B5CF6), Color(0xFF7C3AED), "موسیقی", "۳۰ دقیقه"),
-    CategoryBookItem("m3", "ترانه‌های انیمیشن‌های دیزنی", "Disney Songs", "✨", Color(0xFF3B82F6), Color(0xFF2563EB), "موسیقی", "۴۰ دقیقه")
+    CategoryBookItem("m1", "Acoustic Pop", "Acoustic Guitar", "🎸", Color(0xFFB45309), Color(0xFFF59E0B), "موسیقی", "۴۵ دقیقه"),
+    CategoryBookItem("m2", "Sing Along", "Lyrics Included", "🎤", Color(0xFF6B21A8), Color(0xFFA855F7), "موسیقی", "۳۰ دقیقه"),
+    CategoryBookItem("m3", "Disney Songs", "Magical Soundtracks", "✨", Color(0xFF1E40AF), Color(0xFF60A5FA), "موسیقی", "۴۰ دقیقه")
 )
 
 val movieItems = listOf(
-    CategoryBookItem("mov1", "فیلم سکانس‌های کاربردی", "Movie Scenes", "🎥", Color(0xFFEF4444), Color(0xFFDC2626), "فیلم", "۵۰ دقیقه"),
-    CategoryBookItem("mov2", "انیمیشن با زیرنویس انگلیسی", "Animations", "🍿", Color(0xFFF59E0B), Color(0xFFD97706), "فیلم", "۱ ساعت"),
-    CategoryBookItem("mov3", "سریال‌های کوتاه آموزشی", "TV Series", "📺", Color(0xFF10B981), Color(0xFF059669), "فیلم", "۴۵ دقیقه")
+    CategoryBookItem("mov1", "Movie Scenes", "Clapperboard Clips", "🎬", Color(0xFF374151), Color(0xFF6B7280), "فیلم", "۵۰ دقیقه"),
+    CategoryBookItem("mov2", "Animations", "English Subtitles", "❄️", Color(0xFF0369A1), Color(0xFF38BDF8), "فیلم", "۱ ساعت"),
+    CategoryBookItem("mov3", "TV Series", "Short Episodes", "📺", Color(0xFF15803D), Color(0xFF4ADE80), "فیلم", "۴۵ دقیقه")
 )
 
-// ACADEMIC TAB SAMPLE ITEMS - INTERCHANGE 4TH EDITION (INTRO, 1, 2, 3) MATCHING USER IMAGE
+// ACADEMIC TAB SAMPLE ITEMS - INTERCHANGE 4TH EDITION (INTRO, 1, 2, 3) MATCHING CATALOG IMAGE
 val interchangeItems = listOf(
-    CategoryBookItem("int_intro", "Interchange Intro", "Fourth Edition", "📙", Color(0xFFF59E0B), Color(0xFFD97706), "آکادمیک", "مبتدی"),
-    CategoryBookItem("int_1", "Interchange 1", "Fourth Edition", "📕", Color(0xFFDC2626), Color(0xFF991B1B), "آکادمیک", "پایه"),
-    CategoryBookItem("int_2", "Interchange 2", "Fourth Edition", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "آکادمیک", "متوسط"),
-    CategoryBookItem("int_3", "Interchange 3", "Fourth Edition", "📗", Color(0xFF15803D), Color(0xFF166534), "آکادمیک", "پیشرفته")
+    CategoryBookItem("int_intro", "Interchange Intro", "Yellow - Intro", "📙", Color(0xFFEAB308), Color(0xFFCA8A04), "آکادمیک", "مبتدی"),
+    CategoryBookItem("int_1", "Interchange 1", "Red - Level 1", "📕", Color(0xFFDC2626), Color(0xFF991B1B), "آکادمیک", "پایه"),
+    CategoryBookItem("int_2", "Interchange 2", "Blue - Level 2", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "آکادمیک", "متوسط"),
+    CategoryBookItem("int_3", "Interchange 3", "Green - Level 3", "📗", Color(0xFF16A34A), Color(0xFF15803D), "آکادمیک", "پیشرفته")
 )
 
 val ieltsItems = listOf(
-    CategoryBookItem("ielts1", "IELTS Cambridge 18", "تست‌های آیلتس", "🎓", Color(0xFF1D4ED8), Color(0xFF1E40AF), "آیلتس", "آزمونی"),
-    CategoryBookItem("ielts2", "IELTS Trainer 2", "راهنمای آیلتس", "📘", Color(0xFF0369A1), Color(0xFF0284C7), "آیلتس", "آزمونی"),
-    CategoryBookItem("ielts3", "IELTS Speaking Success", "مکالمه آیلتس", "🗣️", Color(0xFF15803D), Color(0xFF166534), "آیلتس", "آزمونی")
+    CategoryBookItem("ielts1", "IELTS Cambridge 18", "Official Tests", "🎓", Color(0xFF1E3A8A), Color(0xFF1D4ED8), "آیلتس", "آزمونی"),
+    CategoryBookItem("ielts2", "IELTS Trainer 2", "Practice Tests", "📘", Color(0xFF4338CA), Color(0xFF6366F1), "آیلتس", "آزمونی"),
+    CategoryBookItem("ielts3", "IELTS Speaking", "Success Guide", "🗣️", Color(0xFF065F46), Color(0xFF059669), "آیلتس", "آزمونی")
 )
 
 val toeflItems = listOf(
-    CategoryBookItem("tof1", "Official TOEFL iBT", "کتاب رسمی تافل", "🏛️", Color(0xFF7E22CE), Color(0xFF6B21A8), "تافل", "آزمونی"),
-    CategoryBookItem("tof2", "Barron's TOEFL iBT", "راهنمای بارونز", "📚", Color(0xFFB45309), Color(0xFF92400E), "تافل", "آزمونی")
-)
-
-val termicItems = listOf(
-    CategoryBookItem("term1", "Interchange Intro", "سطح مبتدی", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "ترمیک", "دانشگاهی"),
-    CategoryBookItem("term2", "Interchange Level 1", "سطح متوسط", "📗", Color(0xFF059669), Color(0xFF047857), "ترمیک", "دانشگاهی"),
-    CategoryBookItem("term3", "American English File 1", "ویرایش سوم", "📙", Color(0xFFD97706), Color(0xFFB45309), "ترمیک", "دانشگاهی")
+    CategoryBookItem("tof1", "Official TOEFL iBT", "ETS Official Guide", "🏛️", Color(0xFF581C87), Color(0xFF7E22CE), "تافل", "آزمونی"),
+    CategoryBookItem("tof2", "Barron's TOEFL iBT", "Preparation Course", "📚", Color(0xFF15803D), Color(0xFF16A34A), "تافل", "آزمونی")
 )
 
 val grammarItems = listOf(
-    CategoryBookItem("gram1", "Basic Grammar in Use", "گرامر پایه", "✍️", Color(0xFF2563EB), Color(0xFF1D4ED8), "گرامر", "آموزشی"),
-    CategoryBookItem("gram2", "English Grammar in Use", "سطح متوسط", "📖", Color(0xFF059669), Color(0xFF047857), "گرامر", "آموزشی"),
-    CategoryBookItem("gram3", "Advanced Grammar in Use", "سطح پیشرفته", "🎓", Color(0xFF7C3AED), Color(0xFF6D28D9), "گرامر", "آموزشی")
+    CategoryBookItem("gram1", "Basic Grammar in Use", "Elementary Level", "✍️", Color(0xFF0284C7), Color(0xFF38BDF8), "گرامر", "آموزشی"),
+    CategoryBookItem("gram2", "English Grammar in Use", "Intermediate Level", "📖", Color(0xFFB91C1C), Color(0xFFEF4444), "گرامر", "آموزشی"),
+    CategoryBookItem("gram3", "Advanced Grammar in Use", "Advanced Level", "🎓", Color(0xFF15803D), Color(0xFF22C55E), "گرامر", "آموزشی")
 )
 
-// TOPICS TAB SAMPLE ITEMS MATCHING SCREENSHOT 1 (عکس ۰۱)
+// TOPICS TAB SAMPLE ITEMS MATCHING CATALOG IMAGE (عکس ۰۱)
 val animationTopicItems = listOf(
-    CategoryBookItem("anim1", "مورچه‌ای به نام زی 🐜", "Antz", "🐜", Color(0xFFB45309), Color(0xFF92400E), "انیمیشن", "۱ ساعت"),
-    CategoryBookItem("anim2", "پرندگان خشمگین 🐦", "Angry Birds", "😡", Color(0xFFDC2626), Color(0xFFB91C1C), "انیمیشن", "۱.۵ ساعت"),
-    CategoryBookItem("anim3", "دوزیشتان 🐸", "Amphibia", "🐸", Color(0xFF15803D), Color(0xFF166534), "انیمیشن", "۴۵ دقیقه")
+    CategoryBookItem("anim1", "Antz", "مورچه‌ای به نام زی", "🐜", Color(0xFFB45309), Color(0xFFD97706), "انیمیشن", "۱ ساعت"),
+    CategoryBookItem("anim2", "Angry Birds", "پرندگان خشمگین", "🐦", Color(0xFFB91C1C), Color(0xFFEF4444), "انیمیشن", "۱.۵ ساعت"),
+    CategoryBookItem("anim3", "Amphibia", "دوزیشتان", "🐸", Color(0xFF15803D), Color(0xFF22C55E), "انیمیشن", "۴۵ دقیقه")
 )
 
 val movieTopicItems = listOf(
-    CategoryBookItem("movt1", "بازی مرکب 🦑", "Squid Game", "🦑", Color(0xFF991B1B), Color(0xFF7F1D1D), "فیلم", "سریال"),
-    CategoryBookItem("movt2", "هیولایی فرا می‌خواند 👹", "A Monster Calls", "👹", Color(0xFF374151), Color(0xFF1F2937), "فیلم", "سینمایی"),
-    CategoryBookItem("movt3", "خانه پدر 🥊", "Daddy's Home", "🥊", Color(0xFF1E40AF), Color(0xFF1E3A8A), "فیلم", "کمدی")
+    CategoryBookItem("movt1", "Squid Game", "بازی مرکب", "🦑", Color(0xFF881337), Color(0xFFE11D48), "فیلم", "سریال"),
+    CategoryBookItem("movt2", "A Monster Calls", "هیولایی فرا می‌خواند", "👹", Color(0xFF1E293B), Color(0xFF475569), "فیلم", "سینمایی"),
+    CategoryBookItem("movt3", "Daddy's Home", "خانه پدر", "🥊", Color(0xFF1E3A8A), Color(0xFF2563EB), "فیلم", "کمدی")
 )
 
 val musicTopicItems = listOf(
-    CategoryBookItem("must1", "فرانک سیناترا 🎩", "Frank Sinatra", "🎩", Color(0xFF1F2937), Color(0xFF111827), "موسیقی", "آلبوم"),
-    CategoryBookItem("must2", "جیمز آرتور 🎸", "James Arthur", "🎸", Color(0xFF4B5563), Color(0xFF374151), "موسیقی", "تک‌آهنگ"),
-    CategoryBookItem("must3", "لئونارد کوهن 🎙️", "Leonard Cohen", "🎙️", Color(0xFF1E3A8A), Color(0xFF172554), "موسیقی", "کلاسیک")
+    CategoryBookItem("must1", "Frank Sinatra", "فرانک سیناترا", "🎩", Color(0xFF111827), Color(0xFF374151), "موسیقی", "آلبوم"),
+    CategoryBookItem("must2", "James Arthur", "جیمز آرتور", "🎸", Color(0xFF312E81), Color(0xFF4338CA), "موسیقی", "تک‌آهنگ"),
+    CategoryBookItem("must3", "Leonard Cohen", "لئونارد کوهن", "🎙️", Color(0xFF0F172A), Color(0xFF1E293B), "موسیقی", "کلاسیک")
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -292,7 +286,7 @@ fun ExploreScreen(
 
     val allCategoryItems = remember {
         simpleStoriesItems + podcastItems + musicItems + movieItems +
-                interchangeItems + ieltsItems + toeflItems + termicItems + grammarItems +
+                interchangeItems + ieltsItems + toeflItems + grammarItems +
                 animationTopicItems + movieTopicItems + musicTopicItems
     }
 
@@ -824,7 +818,7 @@ fun GoalCard(
             Column {
                 Text(text = item.first, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
                 Spacer(modifier = Modifier.height(2.dp))
-                Text(text = item.second, fontSize = 11.sp, color = Color(0xFF64748B))
+                Text(text = item.second, fontSize = 12.sp, color = Color(0xFF64748B))
             }
         }
     }
@@ -857,7 +851,7 @@ fun ProfessionalBookCarouselSection(
     }
 }
 
-// REALISTIC PROFESSIONAL BOOK COVER CARD (NO MORE PLAIN ICON FRAMES)
+// REALISTIC FULL-POSTER BOOK COVER CARD (MATCHING COLORFUL ENGLISH LEARNING RESOURCE CATALOG IMAGE)
 @Composable
 fun ProfessionalBookCard(
     item: CategoryBookItem,
@@ -865,81 +859,81 @@ fun ProfessionalBookCard(
 ) {
     Card(
         modifier = Modifier
-            .width(155.dp)
-            .padding(vertical = 4.dp)
-            .shadow(10.dp, shape = RoundedCornerShape(20.dp))
+            .width(150.dp)
+            .height(210.dp) // Tall Realistic Poster Aspect Ratio
+            .shadow(10.dp, shape = RoundedCornerShape(18.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
-        Column(
-            modifier = Modifier.padding(10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            // Realistic 3D Book Cover Canvas with Gradient & Spine Effect
+        Box(modifier = Modifier.fillMaxSize()) {
+            // Rich Gradient Canvas Background matching the Catalog Image Posters
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(135.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .fillMaxSize()
                     .background(
-                        brush = Brush.horizontalGradient(
+                        brush = Brush.verticalGradient(
                             colors = listOf(item.primaryColor, item.accentColor)
                         )
-                    ),
+                    )
+            )
+
+            // Glossy Duration Badge at Top Right
+            Surface(
+                shape = RoundedCornerShape(bottomStart = 12.dp),
+                color = Color.Black.copy(alpha = 0.4f),
+                modifier = Modifier.align(Alignment.TopEnd)
+            ) {
+                Text(
+                    text = item.duration,
+                    fontSize = 10.sp,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+
+            // Center Book Cover Illustration Badge
+            Box(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(bottom = 24.dp),
                 contentAlignment = Alignment.Center
             ) {
-                // Book Spine Simulation Stripe on the Left
-                Box(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .width(10.dp)
-                        .background(Color.Black.copy(alpha = 0.25f))
-                        .align(Alignment.CenterStart)
-                )
+                Text(text = item.badgeText, fontSize = 52.sp)
+            }
 
+            // Bottom Banner Overlay matching the exact poster style in Catalog image
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter),
+                color = Color.Black.copy(alpha = 0.7f)
+            ) {
                 Column(
-                    modifier = Modifier.padding(12.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = item.badgeText, fontSize = 38.sp)
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = Color.Black.copy(alpha = 0.35f)
-                    ) {
+                    Text(
+                        text = item.title,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (item.subtitle.isNotBlank()) {
                         Text(
-                            text = item.duration,
+                            text = item.subtitle,
                             fontSize = 10.sp,
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            color = Color(0xFFE2E8F0),
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = item.title,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A),
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                lineHeight = 18.sp,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (item.subtitle.isNotBlank()) {
-                Spacer(modifier = Modifier.height(3.dp))
-                Text(
-                    text = item.subtitle,
-                    fontSize = 11.sp,
-                    color = Color(0xFF64748B),
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
         }
     }
@@ -982,7 +976,7 @@ fun ProfessionalMainCourseCard(
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(text = book.author, fontSize = 13.sp, color = Color(0xFF64748B))
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Surface(shape = RoundedCornerShape(6.dp), color = Color(0xFFE0F2FE)) {
                         Text(text = book.level, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0369A1), modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
                     }

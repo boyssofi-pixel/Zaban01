@@ -249,12 +249,19 @@ fun ReaderPlayerScreen(
     var lastClickTimeMs by remember { mutableLongStateOf(0L) }
     var lastClickSentenceIndex by remember { mutableIntStateOf(-1) }
 
-    // ExoPlayer Initialization
+    // ExoPlayer Initialization with Resume Playback Memory
+    val prefs = remember { context.getSharedPreferences("reader_playback_prefs", android.content.Context.MODE_PRIVATE) }
+    val savedPosMs = remember(chapter.id) { prefs.getLong("pos_${chapter.id}", 0L) }
+
     val exoPlayer = remember(audioUri) {
         ExoPlayer.Builder(context).build().apply {
             setMediaItem(MediaItem.fromUri(audioUri))
             prepare()
             volume = volumeLevel
+            if (savedPosMs > 2000L) {
+                seekTo(savedPosMs)
+                Toast.makeText(context, "ادامه پخش از ثانیه قبلی ⏯", Toast.LENGTH_SHORT).show()
+            }
             addListener(object : Player.Listener {
                 override fun onIsPlayingChanged(playing: Boolean) {
                     isPlaying = playing
@@ -263,6 +270,7 @@ fun ReaderPlayerScreen(
                     if (state == Player.STATE_ENDED) {
                         isPlaying = false
                         currentPositionMs = totalDurationMs
+                        prefs.edit().remove("pos_${chapter.id}").apply()
                     }
                 }
                 override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
@@ -275,6 +283,7 @@ fun ReaderPlayerScreen(
 
     DisposableEffect(exoPlayer) {
         onDispose {
+            prefs.edit().putLong("pos_${chapter.id}", exoPlayer.currentPosition).apply()
             exoPlayer.release()
         }
     }
