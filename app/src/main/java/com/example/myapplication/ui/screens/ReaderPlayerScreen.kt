@@ -26,6 +26,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -37,6 +39,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import com.example.myapplication.R
 import com.example.myapplication.data.AudioDownloadManager
 import com.example.myapplication.data.LeitnerManager
 import com.example.myapplication.data.LeitnerWord
@@ -45,14 +48,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Locale
-
-// Convert Digits to Persian Numbers
-fun toPersianDigits(input: String): String {
-    val persianDigits = charArrayOf('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹')
-    return input.map { ch ->
-        if (ch in '0'..'9') persianDigits[ch - '0'] else ch
-    }.joinToString("")
-}
 
 // Format Ms to MM:SS
 fun formatMs(ms: Long): String {
@@ -189,6 +184,9 @@ fun ReaderPlayerScreen(
     val downloadManager = remember { AudioDownloadManager(context) }
     val leitnerManager = remember { LeitnerManager(context) }
 
+    // Load Exact Zabanshenas Bookerly Font
+    val bookerlyFont = remember { FontFamily(Font(R.font.bookerly_regular)) }
+
     // TextToSpeech for Dictionary pronunciation
     var ttsEngine by remember { mutableStateOf<TextToSpeech?>(null) }
     LaunchedEffect(Unit) {
@@ -208,7 +206,6 @@ fun ReaderPlayerScreen(
         downloadManager.getChapterDetails(chapter.id, chapter.assetAudioPath)
     }
 
-    val displayTitle = lessonDetails?.title ?: chapter.title
     val displayTitlePersian = lessonDetails?.titlePersian ?: chapter.titlePersian
     val displayContent = lessonDetails?.content ?: chapter.content
     val displayContentPersian = lessonDetails?.contentPersian ?: chapter.contentPersian
@@ -235,21 +232,21 @@ fun ReaderPlayerScreen(
     var volumeLevel by remember { mutableFloatStateOf(1.0f) }
     var isVolumeSliderVisible by remember { mutableStateOf(false) }
 
-    // Display mode settings matching Screenshot 1
+    // Display mode settings
     var isAutoPlayNext by remember { mutableStateOf(true) }
-    var textDisplayMode by remember { mutableStateOf("English + Persian") } // "English + Persian" or "Only English"
+    var isPersianTranslationVisible by remember { mutableStateOf(true) }
     var isSettingsSheetOpen by remember { mutableStateOf(false) }
 
     // Dictionary Sheet State
     var selectedWordForDictionary by remember { mutableStateOf<AbadisEntry?>(null) }
-    var dictMainTab by remember { mutableIntStateOf(1) } // 0: Meaning, 1: Dictionary, 2: Example, 3: Note
-    var dictSubTab by remember { mutableIntStateOf(0) }  // 0: En-Fa, 1: Longman, 2: Google
+    var dictMainTab by remember { mutableIntStateOf(1) }
+    var dictSubTab by remember { mutableIntStateOf(0) }
 
     // Click tracking for Double Click detection
     var lastClickTimeMs by remember { mutableLongStateOf(0L) }
     var lastClickSentenceIndex by remember { mutableIntStateOf(-1) }
 
-    // ExoPlayer Initialization with Resume Playback Memory
+    // ExoPlayer Initialization with Resume Memory
     val prefs = remember { context.getSharedPreferences("reader_playback_prefs", android.content.Context.MODE_PRIVATE) }
     val savedPosMs = remember(chapter.id) { prefs.getLong("pos_${chapter.id}", 0L) }
 
@@ -317,56 +314,159 @@ fun ReaderPlayerScreen(
 
     Scaffold(
         topBar = {
+            TopAppBar(
+                title = {
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Text(
+                            text = "${chapterIndex + 1} - $displayTitlePersian",
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A)
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = { isSettingsSheetOpen = true }) {
+                        Icon(Icons.Default.MoreVert, contentDescription = "تنظیمات", tint = Color(0xFF475569))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.Default.Close, contentDescription = "بستن", tint = Color(0xFF475569))
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+            )
+        },
+        bottomBar = {
+            // ZABANSHENAS STYLED MINIMALIST BOTTOM PLAYER SHEET
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF00A896)) // Cyan Teal Theme
-                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                    .background(Color.White)
+                    .navigationBarsPadding()
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(onClick = { isSettingsSheetOpen = true }) {
-                        Icon(Icons.Default.MoreVert, contentDescription = "منو تنظیمات", tint = Color.White)
-                    }
-
-                    Text(
-                        text = displayTitlePersian,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.Default.Close, contentDescription = "بستن", tint = Color.White)
-                    }
-                }
+                HorizontalDivider(color = Color(0xFFE2E8F0), thickness = 1.dp)
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Progress Bar Header
+                // Time & Timeline Slider Row
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = formatMs(currentPositionMs),
+                        fontSize = 12.sp,
+                        color = Color(0xFF475569),
+                        fontWeight = FontWeight.Medium
+                    )
+
+                    Slider(
+                        value = currentPositionMs.toFloat(),
+                        onValueChange = { pos ->
+                            exoPlayer.seekTo(pos.toLong())
+                            currentPositionMs = pos.toLong()
+                        },
+                        valueRange = 0f..totalDurationMs.toFloat().coerceAtLeast(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 8.dp),
+                        colors = SliderDefaults.colors(
+                            thumbColor = Color(0xFF0F172A),
+                            activeTrackColor = Color(0xFF334155),
+                            inactiveTrackColor = Color(0xFFE2E8F0)
+                        )
+                    )
+
+                    Text(
+                        text = formatMs(totalDurationMs),
+                        fontSize = 12.sp,
+                        color = Color(0xFF475569),
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(2.dp))
+
+                // Action Controls Row
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Progress", fontSize = 12.sp, color = Color.White.copy(alpha = 0.9f))
-                    Text("${chapterIndex + 1}/${book.chapters.size} lessons", fontSize = 12.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                    // Translation Toggle
+                    IconButton(onClick = { isPersianTranslationVisible = !isPersianTranslationVisible }) {
+                        Icon(
+                            imageVector = Icons.Default.Translate,
+                            contentDescription = "ترجمه",
+                            tint = if (isPersianTranslationVisible) Color(0xFF2563EB) else Color(0xFF94A3B8),
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+
+                    // Replay 10 Seconds
+                    IconButton(onClick = {
+                        val newPos = (currentPositionMs - 10000).coerceAtLeast(0L)
+                        exoPlayer.seekTo(newPos)
+                        currentPositionMs = newPos
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Replay10,
+                            contentDescription = "-10s",
+                            tint = Color(0xFF0F172A),
+                            modifier = Modifier.size(28.dp)
+                        )
+                    }
+
+                    // Big Play / Pause Central Button
+                    IconButton(
+                        onClick = {
+                            if (isPlaying) exoPlayer.pause() else exoPlayer.play()
+                        },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = "پخش",
+                            tint = Color(0xFF0F172A),
+                            modifier = Modifier.size(38.dp)
+                        )
+                    }
+
+                    // Forward 10 Seconds
+                    IconButton(onClick = {
+                        val newPos = (currentPositionMs + 10000).coerceAtMost(totalDurationMs)
+                        exoPlayer.seekTo(newPos)
+                        currentPositionMs = newPos
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Forward10,
+                            contentDescription = "+10s",
+                            tint = Color(0xFF0F172A),
+                            modifier = Modifier.size(28.dp)
+                        )
+                    }
+
+                    // Settings Toggle
+                    IconButton(onClick = { isSettingsSheetOpen = true }) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = "تنظیمات",
+                            tint = Color(0xFF64748B),
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
                 }
-                Spacer(modifier = Modifier.height(4.dp))
-                LinearProgressIndicator(
-                    progress = { (chapterIndex + 1).toFloat() / book.chapters.size.toFloat() },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(3.dp)),
-                    color = Color(0xFF02C39A),
-                    trackColor = Color.White.copy(alpha = 0.3f)
-                )
+
+                Spacer(modifier = Modifier.height(8.dp))
             }
-        }
+        },
+        containerColor = Color.White
     ) { paddingValues ->
         Box(
             modifier = Modifier
@@ -374,49 +474,13 @@ fun ReaderPlayerScreen(
                 .padding(paddingValues)
                 .background(Color.White)
         ) {
-            // Reader Content Canvas
+            // ZABANSHENAS PURE BOOKERLY READER CANVAS
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp, vertical = 16.dp)
-                    .padding(bottom = 220.dp)
             ) {
-                // Header Card
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = Color(0xFFE6F7F5),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = Color(0xFF00A896),
-                                modifier = Modifier.size(44.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(Icons.Default.MenuBook, contentDescription = null, tint = Color.White)
-                                }
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(displayTitle, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
-                                Text(displayTitlePersian, fontSize = 12.sp, color = Color(0xFF00A896))
-                            }
-                        }
-                    }
-                }
-
-                Text(
-                    text = "💡 تک‌کلیک روی کلمه = دیکشنری آبادیس | دبل‌کلیک روی متن = شروع پخش از آن جمله",
-                    fontSize = 11.sp,
-                    color = Color(0xFF00A896),
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 12.dp)
-                )
-
-                // LINE-BY-LINE SENTENCE & TRANSLATION DISPLAY
                 sentencePairs.forEachIndexed { sIndex, pair ->
                     val (enSentence, faSentence) = pair
                     val isHighlighted = sIndex == currentSentenceIndex
@@ -424,23 +488,24 @@ fun ReaderPlayerScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 6.dp)
-                            .clip(RoundedCornerShape(10.dp))
+                            .padding(vertical = 8.dp)
+                            .clip(RoundedCornerShape(8.dp))
                             .background(
-                                if (isHighlighted) Color(0xFFE6F7F5) else Color.Transparent
+                                if (isHighlighted) Color(0xFFF1F5F9) else Color.Transparent
                             )
                             .padding(8.dp)
                     ) {
-                        // English Sentence Row
+                        // English Sentence Row with Bookerly Font
                         FlowRow(modifier = Modifier.fillMaxWidth()) {
                             val words = enSentence.split(" ")
                             words.forEach { rawWord ->
                                 Text(
                                     text = "$rawWord ",
-                                    fontSize = 17.sp,
+                                    fontFamily = bookerlyFont,
+                                    fontSize = 20.sp,
                                     fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isHighlighted) Color.Black else Color(0xFF334155),
-                                    lineHeight = 28.sp,
+                                    color = if (isHighlighted) Color.Black else Color(0xFF1E293B),
+                                    lineHeight = 32.sp,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(4.dp))
                                         .clickable {
@@ -466,154 +531,25 @@ fun ReaderPlayerScreen(
                         }
 
                         // Persian Translation Line Directly Under Sentence
-                        if (textDisplayMode == "English + Persian" && faSentence.isNotBlank()) {
+                        if (isPersianTranslationVisible && faSentence.isNotBlank()) {
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = faSentence,
-                                fontSize = 13.sp,
-                                color = if (isHighlighted) Color(0xFF00A896) else Color(0xFF64748B),
+                                fontSize = 14.sp,
+                                color = if (isHighlighted) Color(0xFF2563EB) else Color(0xFF64748B),
                                 fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Medium,
-                                lineHeight = 20.sp
+                                lineHeight = 22.sp
                             )
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
-            }
-
-            // POPULAR PREVIOUS PLAYER - RAISED HIGH ABOVE MOBILE NAVIGATION CONTROLLERS
-            Card(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 28.dp)
-                    .navigationBarsPadding()
-                    .shadow(12.dp, RoundedCornerShape(24.dp)),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Slider(
-                        value = currentPositionMs.toFloat(),
-                        onValueChange = { pos ->
-                            exoPlayer.seekTo(pos.toLong())
-                            currentPositionMs = pos.toLong()
-                        },
-                        valueRange = 0f..totalDurationMs.toFloat().coerceAtLeast(1f),
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = SliderDefaults.colors(
-                            thumbColor = Color(0xFF00A896),
-                            activeTrackColor = Color(0xFF00A896)
-                        )
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(formatMs(currentPositionMs), fontSize = 11.sp, color = Color.Gray)
-                        Text(formatMs(totalDurationMs), fontSize = 11.sp, color = Color.Gray)
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        TextButton(onClick = {
-                            playbackSpeed = when (playbackSpeed) {
-                                0.75f -> 1.0f
-                                1.0f -> 1.25f
-                                1.25f -> 1.5f
-                                1.5f -> 2.0f
-                                else -> 0.75f
-                            }
-                            exoPlayer.playbackParameters = PlaybackParameters(playbackSpeed)
-                        }) {
-                            Text("${playbackSpeed}x", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color(0xFF00A896))
-                        }
-
-                        IconButton(onClick = {
-                            val newPos = (currentPositionMs - 10000).coerceAtLeast(0L)
-                            exoPlayer.seekTo(newPos)
-                            currentPositionMs = newPos
-                        }) {
-                            Icon(Icons.Default.Replay10, contentDescription = "-10s")
-                        }
-
-                        IconButton(
-                            onClick = {
-                                if (isPlaying) exoPlayer.pause() else exoPlayer.play()
-                            },
-                            modifier = Modifier
-                                .size(56.dp)
-                                .shadow(6.dp, CircleShape)
-                                .background(Color(0xFF00A896), CircleShape)
-                        ) {
-                            Icon(
-                                imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                contentDescription = "پخش",
-                                tint = Color.White,
-                                modifier = Modifier.size(32.dp)
-                            )
-                        }
-
-                        IconButton(onClick = {
-                            val newPos = (currentPositionMs + 10000).coerceAtMost(totalDurationMs)
-                            exoPlayer.seekTo(newPos)
-                            currentPositionMs = newPos
-                        }) {
-                            Icon(Icons.Default.Forward10, contentDescription = "+10s")
-                        }
-
-                        IconButton(onClick = { isVolumeSliderVisible = !isVolumeSliderVisible }) {
-                            Icon(
-                                imageVector = if (volumeLevel > 1.0f) Icons.Default.VolumeUp else Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = "Volume Boost",
-                                tint = if (volumeLevel > 1.0f) Color.Red else Color(0xFF00A896)
-                            )
-                        }
-                    }
-
-                    AnimatedVisibility(visible = isVolumeSliderVisible) {
-                        Column(modifier = Modifier.padding(top = 8.dp)) {
-                            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = "تقویت صدا (Boost): ${(volumeLevel * 100).toInt()}%",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF00A896)
-                                )
-                                Slider(
-                                    value = volumeLevel,
-                                    onValueChange = { vol ->
-                                        volumeLevel = vol
-                                        exoPlayer.volume = vol
-                                    },
-                                    valueRange = 0f..2.0f,
-                                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
-                                    colors = SliderDefaults.colors(
-                                        thumbColor = Color(0xFF00A896),
-                                        activeTrackColor = Color(0xFF00A896)
-                                    )
-                                )
-                            }
-                        }
-                    }
-                }
+                Spacer(modifier = Modifier.height(100.dp))
             }
         }
     }
 
-    // TOP 3-DOT MENU SETTINGS BOTTOM SHEET MATCHING SCREENSHOT 1
+    // TOP SETTINGS SHEET
     if (isSettingsSheetOpen) {
         ModalBottomSheet(
             onDismissRequest = { isSettingsSheetOpen = false },
@@ -627,43 +563,26 @@ fun ReaderPlayerScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(20.dp)
             ) {
-                // Header image & Title matching Screenshot 1
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(100.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Color(0xFFE0F2FE)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("📘", fontSize = 48.sp)
-                    }
-                    Spacer(modifier = Modifier.height(10.dp))
                     Text(displayTitlePersian, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
                     Text("درس | ${chapter.audioDuration}", fontSize = 12.sp, color = Color(0xFF64748B))
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(16.dp))
                 HorizontalDivider(color = Color(0xFFF1F5F9))
-                Spacer(modifier = Modifier.height(12.dp))
 
-                // Setting Item 1: Auto Play Next Lesson
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("پخش خودکار محتوای بعدی", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                    Switch(
-                        checked = isAutoPlayNext,
-                        onCheckedChange = { isAutoPlayNext = it }
-                    )
+                    Text("پخش خودکار محتوای بعدی", fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Switch(checked = isAutoPlayNext, onCheckedChange = { isAutoPlayNext = it })
                 }
 
-                // Setting Item 2: Playback Speed
                 Row(
                     modifier = Modifier.fillMaxWidth().clickable {
                         playbackSpeed = when (playbackSpeed) {
@@ -678,65 +597,8 @@ fun ReaderPlayerScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("سرعت پخش", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("(عادی) ${playbackSpeed}x", fontSize = 12.sp, color = Color(0xFF64748B))
-                        Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = Color(0xFF94A3B8))
-                    }
-                }
-
-                // Setting Item 3: Text Display Mode
-                Row(
-                    modifier = Modifier.fillMaxWidth().clickable {
-                        textDisplayMode = if (textDisplayMode == "English + Persian") "Only English" else "English + Persian"
-                    }.padding(vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("شیوه نمایش متن", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (textDisplayMode == "English + Persian") "انگلیسی + ترجمه فارسی" else "Only English", fontSize = 12.sp, color = Color(0xFF64748B))
-                        Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = Color(0xFF94A3B8))
-                    }
-                }
-
-                // Setting Item 4: Content Mode
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("شیوه نمایش محتوا", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("صوت + متن", fontSize = 12.sp, color = Color(0xFF64748B))
-                        Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = Color(0xFF94A3B8))
-                    }
-                }
-
-                // Setting Item 5: Repeat Mode
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("تکرار محتوا", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("بدون تکرار", fontSize = 12.sp, color = Color(0xFF64748B))
-                        Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = Color(0xFF94A3B8))
-                    }
-                }
-
-                // Setting Item 6: Page Scroll Mode
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("اسکرول صفحه", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("تمام صفحه", fontSize = 12.sp, color = Color(0xFF64748B))
-                        Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = Color(0xFF94A3B8))
-                    }
+                    Text("سرعت پخش", fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Text("${playbackSpeed}x >", fontSize = 12.sp, color = Color(0xFF64748B))
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -744,7 +606,7 @@ fun ReaderPlayerScreen(
         }
     }
 
-    // REAL ABADIS DICTIONARY POPUP DIALOG WITH FIXED CLIPPING & SPACIOUS FONTS
+    // ZABANSHENAS / ABADIS DICTIONARY POPUP DIALOG
     selectedWordForDictionary?.let { entry ->
         Dialog(
             onDismissRequest = { selectedWordForDictionary = null },
@@ -771,9 +633,10 @@ fun ReaderPlayerScreen(
                     ) {
                         Text(
                             text = entry.word,
-                            fontSize = 26.sp,
+                            fontFamily = bookerlyFont,
+                            fontSize = 28.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1E293B)
+                            color = Color(0xFF0F172A)
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton(onClick = {
@@ -789,7 +652,7 @@ fun ReaderPlayerScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    // Leitner Action Row matching Screenshot 2
+                    // Leitner Action Row
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -813,7 +676,7 @@ fun ReaderPlayerScreen(
                                 }
                                 selectedWordForDictionary = null
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF97316)), // Orange
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF97316)),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f)
                         ) {
@@ -859,7 +722,7 @@ fun ReaderPlayerScreen(
 
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    // 3 Sub Tabs Scrollable Row (Fixes Vertical Clipping from Screenshot 2!)
+                    // 3 Sub Tabs Scrollable Row
                     if (dictMainTab == 1) {
                         LazyRow(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -894,7 +757,7 @@ fun ReaderPlayerScreen(
 
                             1 -> { // Dictionary Tab
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(text = entry.word, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFDC2626))
+                                    Text(text = entry.word, fontFamily = bookerlyFont, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFDC2626))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(text = entry.phonetic, fontSize = 12.sp, color = Color(0xFF475569))
                                     Spacer(modifier = Modifier.width(6.dp))
@@ -911,7 +774,7 @@ fun ReaderPlayerScreen(
 
                                 when (dictSubTab) {
                                     0 -> Text(text = entry.abadisPersian, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A), lineHeight = 22.sp)
-                                    1 -> Text(text = entry.longmanEnglish, fontSize = 13.sp, color = Color(0xFF334155), lineHeight = 20.sp)
+                                    1 -> Text(text = entry.longmanEnglish, fontFamily = bookerlyFont, fontSize = 13.sp, color = Color(0xFF334155), lineHeight = 20.sp)
                                     2 -> Text(text = entry.googleTranslate, fontSize = 13.sp, color = Color(0xFF1E293B))
                                 }
 
@@ -921,7 +784,7 @@ fun ReaderPlayerScreen(
                                     Row(modifier = Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.Top) {
                                         Text("${i + 1} ", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
                                         Column {
-                                            Text(ex.first, fontSize = 13.sp, color = Color(0xFF1E293B), fontWeight = FontWeight.Medium)
+                                            Text(ex.first, fontFamily = bookerlyFont, fontSize = 13.sp, color = Color(0xFF1E293B), fontWeight = FontWeight.Medium)
                                             Text(ex.second, fontSize = 11.sp, color = Color(0xFF64748B))
                                         }
                                     }
@@ -936,7 +799,7 @@ fun ReaderPlayerScreen(
                                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                                     ) {
                                         Column(modifier = Modifier.padding(10.dp)) {
-                                            Text(text = "• ${ex.first}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
+                                            Text(text = "• ${ex.first}", fontFamily = bookerlyFont, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
                                             Text(text = ex.second, fontSize = 11.sp, color = Color(0xFF475569))
                                         }
                                     }
