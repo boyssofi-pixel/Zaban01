@@ -16,6 +16,7 @@ data class Chapter(
     val titlePersian: String,
     val content: String,
     val contentPersian: String = "",
+    val coverEmoji: String = "🎧",
     val audioUrl: String, // Online MP3 URL for streaming/downloading
     val assetAudioPath: String? = null, // Asset fallback
     val audioDuration: String
@@ -41,13 +42,8 @@ class BookRepository(private val context: Context? = null) {
     fun getBooks(): List<Book> {
         context?.let { ctx ->
             try {
-                val onlineCatalogFile = File(ctx.filesDir, "books_catalog_online.json")
-                val jsonString = if (onlineCatalogFile.exists() && onlineCatalogFile.length() > 0) {
-                    onlineCatalogFile.readText(StandardCharsets.UTF_8)
-                } else {
-                    ctx.assets.open("books_catalog.json").bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
-                }
-
+                // Read fresh bundled assets catalog first
+                val jsonString = ctx.assets.open("books_catalog.json").bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
                 val listType = object : TypeToken<List<Book>>() {}.type
                 val parsedBooks: List<Book>? = gson.fromJson(jsonString, listType)
                 if (!parsedBooks.isNullOrEmpty()) {

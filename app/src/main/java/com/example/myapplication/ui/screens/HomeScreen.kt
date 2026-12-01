@@ -61,6 +61,81 @@ data class CategoryBookItem(
     val duration: String
 )
 
+// SAMPLE SAMPLE DATA DEFINITIONS (PROFESSIONAL BOOK POSTERS)
+val simpleStoriesItems = listOf(
+    CategoryBookItem("ss1", "داستان‌های بچگانه", "سطح مبتدی", "🧒", Color(0xFFF59E0B), Color(0xFFD97706), "داستان", "۸ بخش"),
+    CategoryBookItem("ss2", "داستان‌های مصور صوتی", "مصور و جذاب", "📖", Color(0xFF06B6D4), Color(0xFF0891B2), "داستان", "۱۲ بخش"),
+    CategoryBookItem("ss3", "داستان‌های واقعی", "ماجراجویی", "🌄", Color(0xFF6366F1), Color(0xFF4F46E5), "داستان", "۱۰ بخش")
+)
+
+val podcastItems = listOf(
+    CategoryBookItem("pod1", "پادکست 6 Minute English", "BBC Learning", "🎙️", Color(0xFF2563EB), Color(0xFF1D4ED8), "پادکست", "۱۵ دقیقه"),
+    CategoryBookItem("pod2", "پادکست 100-Word Stories", "داستان‌های ۱۰۰ واژه‌ای", "🎧", Color(0xFF059669), Color(0xFF047857), "پادکست", "۲۰ دقیقه"),
+    CategoryBookItem("pod3", "پادکست ESL Podcast", "مکالمه روانی", "📻", Color(0xFFD97706), Color(0xFFB45309), "پادکست", "۲۵ دقیقه")
+)
+
+val musicItems = listOf(
+    CategoryBookItem("m1", "ترانه‌های عاشقانه آکوستیک", "Pop Music", "🎶", Color(0xFFEC4899), Color(0xFFDB2777), "موسیقی", "۴۵ دقیقه"),
+    CategoryBookItem("m2", "موزیک با لیریکس انگلیسی", "Sing along", "🎤", Color(0xFF8B5CF6), Color(0xFF7C3AED), "موسیقی", "۳۰ دقیقه"),
+    CategoryBookItem("m3", "ترانه‌های انیمیشن‌های دیزنی", "Disney Songs", "✨", Color(0xFF3B82F6), Color(0xFF2563EB), "موسیقی", "۴۰ دقیقه")
+)
+
+val movieItems = listOf(
+    CategoryBookItem("mov1", "فیلم سکانس‌های کاربردی", "Movie Scenes", "🎥", Color(0xFFEF4444), Color(0xFFDC2626), "فیلم", "۵۰ دقیقه"),
+    CategoryBookItem("mov2", "انیمیشن با زیرنویس انگلیسی", "Animations", "🍿", Color(0xFFF59E0B), Color(0xFFD97706), "فیلم", "۱ ساعت"),
+    CategoryBookItem("mov3", "سریال‌های کوتاه آموزشی", "TV Series", "📺", Color(0xFF10B981), Color(0xFF059669), "فیلم", "۴۵ دقیقه")
+)
+
+// ACADEMIC TAB SAMPLE ITEMS - INTERCHANGE 4TH EDITION (INTRO, 1, 2, 3) MATCHING USER IMAGE
+val interchangeItems = listOf(
+    CategoryBookItem("int_intro", "Interchange Intro", "Fourth Edition", "📙", Color(0xFFF59E0B), Color(0xFFD97706), "آکادمیک", "مبتدی"),
+    CategoryBookItem("int_1", "Interchange 1", "Fourth Edition", "📕", Color(0xFFDC2626), Color(0xFF991B1B), "آکادمیک", "پایه"),
+    CategoryBookItem("int_2", "Interchange 2", "Fourth Edition", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "آکادمیک", "متوسط"),
+    CategoryBookItem("int_3", "Interchange 3", "Fourth Edition", "📗", Color(0xFF15803D), Color(0xFF166534), "آکادمیک", "پیشرفته")
+)
+
+val ieltsItems = listOf(
+    CategoryBookItem("ielts1", "IELTS Cambridge 18", "تست‌های آیلتس", "🎓", Color(0xFF1D4ED8), Color(0xFF1E40AF), "آیلتس", "آزمونی"),
+    CategoryBookItem("ielts2", "IELTS Trainer 2", "راهنمای آیلتس", "📘", Color(0xFF0369A1), Color(0xFF0284C7), "آیلتس", "آزمونی"),
+    CategoryBookItem("ielts3", "IELTS Speaking Success", "مکالمه آیلتس", "🗣️", Color(0xFF15803D), Color(0xFF166534), "آیلتس", "آزمونی")
+)
+
+val toeflItems = listOf(
+    CategoryBookItem("tof1", "Official TOEFL iBT", "کتاب رسمی تافل", "🏛️", Color(0xFF7E22CE), Color(0xFF6B21A8), "تافل", "آزمونی"),
+    CategoryBookItem("tof2", "Barron's TOEFL iBT", "راهنمای بارونز", "📚", Color(0xFFB45309), Color(0xFF92400E), "تافل", "آزمونی")
+)
+
+val termicItems = listOf(
+    CategoryBookItem("term1", "Interchange Intro", "سطح مبتدی", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "ترمیک", "دانشگاهی"),
+    CategoryBookItem("term2", "Interchange Level 1", "سطح متوسط", "📗", Color(0xFF059669), Color(0xFF047857), "ترمیک", "دانشگاهی"),
+    CategoryBookItem("term3", "American English File 1", "ویرایش سوم", "📙", Color(0xFFD97706), Color(0xFFB45309), "ترمیک", "دانشگاهی")
+)
+
+val grammarItems = listOf(
+    CategoryBookItem("gram1", "Basic Grammar in Use", "گرامر پایه", "✍️", Color(0xFF2563EB), Color(0xFF1D4ED8), "گرامر", "آموزشی"),
+    CategoryBookItem("gram2", "English Grammar in Use", "سطح متوسط", "📖", Color(0xFF059669), Color(0xFF047857), "گرامر", "آموزشی"),
+    CategoryBookItem("gram3", "Advanced Grammar in Use", "سطح پیشرفته", "🎓", Color(0xFF7C3AED), Color(0xFF6D28D9), "گرامر", "آموزشی")
+)
+
+// TOPICS TAB SAMPLE ITEMS MATCHING SCREENSHOT 1 (عکس ۰۱)
+val animationTopicItems = listOf(
+    CategoryBookItem("anim1", "مورچه‌ای به نام زی 🐜", "Antz", "🐜", Color(0xFFB45309), Color(0xFF92400E), "انیمیشن", "۱ ساعت"),
+    CategoryBookItem("anim2", "پرندگان خشمگین 🐦", "Angry Birds", "😡", Color(0xFFDC2626), Color(0xFFB91C1C), "انیمیشن", "۱.۵ ساعت"),
+    CategoryBookItem("anim3", "دوزیشتان 🐸", "Amphibia", "🐸", Color(0xFF15803D), Color(0xFF166534), "انیمیشن", "۴۵ دقیقه")
+)
+
+val movieTopicItems = listOf(
+    CategoryBookItem("movt1", "بازی مرکب 🦑", "Squid Game", "🦑", Color(0xFF991B1B), Color(0xFF7F1D1D), "فیلم", "سریال"),
+    CategoryBookItem("movt2", "هیولایی فرا می‌خواند 👹", "A Monster Calls", "👹", Color(0xFF374151), Color(0xFF1F2937), "فیلم", "سینمایی"),
+    CategoryBookItem("movt3", "خانه پدر 🥊", "Daddy's Home", "🥊", Color(0xFF1E40AF), Color(0xFF1E3A8A), "فیلم", "کمدی")
+)
+
+val musicTopicItems = listOf(
+    CategoryBookItem("must1", "فرانک سیناترا 🎩", "Frank Sinatra", "🎩", Color(0xFF1F2937), Color(0xFF111827), "موسیقی", "آلبوم"),
+    CategoryBookItem("must2", "جیمز آرتور 🎸", "James Arthur", "🎸", Color(0xFF4B5563), Color(0xFF374151), "موسیقی", "تک‌آهنگ"),
+    CategoryBookItem("must3", "لئونارد کوهن 🎙️", "Leonard Cohen", "🎙️", Color(0xFF1E3A8A), Color(0xFF172554), "موسیقی", "کلاسیک")
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -199,9 +274,126 @@ fun HomeScreen(
                     onBookClick = onBookClick
                 )
 
-                "explore" -> ExplorePlaceholder()
+                "explore" -> ExploreScreen(books = books, onBookClick = onBookClick)
                 "leitner" -> LeitnerBoxScreen()
                 "chat" -> ChatPlaceholder()
+            }
+        }
+    }
+}
+
+// LIVE EXPLORE & SEARCH SCREEN
+@Composable
+fun ExploreScreen(
+    books: List<Book>,
+    onBookClick: (String) -> Unit
+) {
+    var searchQuery by remember { mutableStateOf("") }
+
+    val allCategoryItems = remember {
+        simpleStoriesItems + podcastItems + musicItems + movieItems +
+                interchangeItems + ieltsItems + toeflItems + termicItems + grammarItems +
+                animationTopicItems + movieTopicItems + musicTopicItems
+    }
+
+    val filteredItems = remember(searchQuery) {
+        if (searchQuery.isBlank()) {
+            allCategoryItems
+        } else {
+            allCategoryItems.filter {
+                it.title.contains(searchQuery, ignoreCase = true) ||
+                        it.subtitle.contains(searchQuery, ignoreCase = true) ||
+                        it.category.contains(searchQuery, ignoreCase = true)
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "کاوش و جستجوی پیشرفته 🔍",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF0F172A)
+        )
+        Text(
+            text = "جستجوی زنده بین تمام کتاب‌ها، پادکست‌ها، فیلم‌ها و دوره‌ها.",
+            fontSize = 12.sp,
+            color = Color(0xFF64748B)
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        // Search Input Bar
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            placeholder = { Text("جستجوی نام کتاب، موضوع یا دوره...", fontSize = 13.sp) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF2563EB)) },
+            trailingIcon = {
+                if (searchQuery.isNotEmpty()) {
+                    IconButton(onClick = { searchQuery = "" }) {
+                        Icon(Icons.Default.Clear, contentDescription = null)
+                    }
+                }
+            },
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth(),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = Color.White,
+                unfocusedContainerColor = Color.White
+            )
+        )
+
+        Spacer(modifier = Modifier.height(18.dp))
+
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = PaddingValues(bottom = 30.dp)
+        ) {
+            // Main Active Courses Match
+            items(books) { book ->
+                if (searchQuery.isBlank() || book.title.contains(searchQuery, ignoreCase = true)) {
+                    ProfessionalMainCourseCard(book = book, onClick = { onBookClick(book.id) })
+                }
+            }
+
+            // Category Book Items
+            items(filteredItems) { item ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .shadow(4.dp, shape = RoundedCornerShape(16.dp))
+                        .clickable { if (books.isNotEmpty()) onBookClick(books.first().id) },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(56.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(item.primaryColor),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(text = item.badgeText, fontSize = 28.sp)
+                        }
+                        Spacer(modifier = Modifier.width(14.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = item.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
+                            Text(text = "${item.subtitle} • ${item.category}", fontSize = 12.sp, color = Color(0xFF64748B))
+                        }
+                        Surface(shape = RoundedCornerShape(8.dp), color = Color(0xFFEFF6FF)) {
+                            Text(text = item.duration, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFF2563EB), modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+                        }
+                    }
+                }
             }
         }
     }
@@ -387,8 +579,8 @@ fun LeitnerBoxScreen() {
                             Text(text = activeWord.meaningPersian, fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color(0xFF15803D))
 
                             Spacer(modifier = Modifier.height(10.dp))
-                            Text(text = activeWord.exampleEn, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
-                            Text(text = activeWord.exampleFa, fontSize = 11.sp, color = Color(0xFF64748B))
+                            Text(text = activeWord.exampleEn, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1E293B))
+                            Text(text = activeWord.exampleFa, fontSize = 12.sp, color = Color(0xFF64748B))
                         }
                     }
 
@@ -503,7 +695,7 @@ fun HomeMainContent(
             }
 
             "academic" -> {
-                // 2. Academic Section with Interchange 4th Edition Books (Intro, 1, 2, 3)
+                // 2. Academic Section (آکادمیک: آیلتس، تافل، ترمیک، گرامر)
                 item {
                     ProfessionalBookCarouselSection(
                         title = "مجموعه کتاب‌های Interchange (ویرایش چهارم) 📘",
@@ -632,7 +824,7 @@ fun GoalCard(
             Column {
                 Text(text = item.first, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
                 Spacer(modifier = Modifier.height(2.dp))
-                Text(text = item.second, fontSize = 12.sp, color = Color(0xFF64748B))
+                Text(text = item.second, fontSize = 11.sp, color = Color(0xFF64748B))
             }
         }
     }
@@ -665,7 +857,7 @@ fun ProfessionalBookCarouselSection(
     }
 }
 
-// REALISTIC PROFESSIONAL BOOK COVER CARD WITH 3D SPINE EFFECT
+// REALISTIC PROFESSIONAL BOOK COVER CARD (NO MORE PLAIN ICON FRAMES)
 @Composable
 fun ProfessionalBookCard(
     item: CategoryBookItem,
@@ -790,7 +982,7 @@ fun ProfessionalMainCourseCard(
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(text = book.author, fontSize = 13.sp, color = Color(0xFF64748B))
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Surface(shape = RoundedCornerShape(6.dp), color = Color(0xFFE0F2FE)) {
                         Text(text = book.level, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0369A1), modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
                     }
@@ -800,18 +992,6 @@ fun ProfessionalMainCourseCard(
                 }
             }
             Icon(imageVector = Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF94A3B8))
-        }
-    }
-}
-
-// PLACEHOLDERS FOR OTHER BOTTOM NAV TABS
-@Composable
-fun ExplorePlaceholder() {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(54.dp), tint = Color(0xFF2563EB))
-            Spacer(modifier = Modifier.height(14.dp))
-            Text("بخش کاوش و جستجوی پیشرفته", fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -826,72 +1006,3 @@ fun ChatPlaceholder() {
         }
     }
 }
-
-// SAMPLE SAMPLE DATA DEFINITIONS (PROFESSIONAL BOOK POSTERS)
-val simpleStoriesItems = listOf(
-    CategoryBookItem("ss1", "داستان‌های بچگانه", "سطح مبتدی", "🧒", Color(0xFFF59E0B), Color(0xFFD97706), "داستان", "۸ بخش"),
-    CategoryBookItem("ss2", "داستان‌های مصور صوتی", "مصور و جذاب", "📖", Color(0xFF06B6D4), Color(0xFF0891B2), "داستان", "۱۲ بخش"),
-    CategoryBookItem("ss3", "داستان‌های واقعی", "ماجراجویی", "🌄", Color(0xFF6366F1), Color(0xFF4F46E5), "داستان", "۱۰ بخش")
-)
-
-val podcastItems = listOf(
-    CategoryBookItem("pod1", "پادکست 6 Minute English", "BBC Learning", "🎙️", Color(0xFF2563EB), Color(0xFF1D4ED8), "پادکست", "۱۵ دقیقه"),
-    CategoryBookItem("pod2", "پادکست 100-Word Stories", "داستان‌های ۱۰۰ واژه‌ای", "🎧", Color(0xFF059669), Color(0xFF047857), "پادکست", "۲۰ دقیقه"),
-    CategoryBookItem("pod3", "پادکست ESL Podcast", "مکالمه روانی", "📻", Color(0xFFD97706), Color(0xFFB45309), "پادکست", "۲۵ دقیقه")
-)
-
-val musicItems = listOf(
-    CategoryBookItem("m1", "ترانه‌های عاشقانه آکوستیک", "Pop Music", "🎶", Color(0xFFEC4899), Color(0xFFDB2777), "موسیقی", "۴۵ دقیقه"),
-    CategoryBookItem("m2", "موزیک با لیریکس انگلیسی", "Sing along", "🎤", Color(0xFF8B5CF6), Color(0xFF7C3AED), "موسیقی", "۳۰ دقیقه"),
-    CategoryBookItem("m3", "ترانه‌های انیمیشن‌های دیزنی", "Disney Songs", "✨", Color(0xFF3B82F6), Color(0xFF2563EB), "موسیقی", "۴۰ دقیقه")
-)
-
-val movieItems = listOf(
-    CategoryBookItem("mov1", "فیلم سکانس‌های کاربردی", "Movie Scenes", "🎥", Color(0xFFEF4444), Color(0xFFDC2626), "فیلم", "۵۰ دقیقه"),
-    CategoryBookItem("mov2", "انیمیشن با زیرنویس انگلیسی", "Animations", "🍿", Color(0xFFF59E0B), Color(0xFFD97706), "فیلم", "۱ ساعت"),
-    CategoryBookItem("mov3", "سریال‌های کوتاه آموزشی", "TV Series", "📺", Color(0xFF10B981), Color(0xFF059669), "فیلم", "۴۵ دقیقه")
-)
-
-// ACADEMIC TAB SAMPLE ITEMS - INTERCHANGE 4TH EDITION (INTRO, 1, 2, 3) MATCHING USER IMAGE
-val interchangeItems = listOf(
-    CategoryBookItem("int_intro", "Interchange Intro", "Fourth Edition", "📙", Color(0xFFF59E0B), Color(0xFFD97706), "آکادمیک", "مبتدی"),
-    CategoryBookItem("int_1", "Interchange 1", "Fourth Edition", "📕", Color(0xFFDC2626), Color(0xFF991B1B), "آکادمیک", "پایه"),
-    CategoryBookItem("int_2", "Interchange 2", "Fourth Edition", "📘", Color(0xFF0284C7), Color(0xFF0369A1), "آکادمیک", "متوسط"),
-    CategoryBookItem("int_3", "Interchange 3", "Fourth Edition", "📗", Color(0xFF15803D), Color(0xFF166534), "آکادمیک", "پیشرفته")
-)
-
-val ieltsItems = listOf(
-    CategoryBookItem("ielts1", "IELTS Cambridge 18", "تست‌های آیلتس", "🎓", Color(0xFF1D4ED8), Color(0xFF1E40AF), "آیلتس", "آزمونی"),
-    CategoryBookItem("ielts2", "IELTS Trainer 2", "راهنمای آیلتس", "📘", Color(0xFF0369A1), Color(0xFF0284C7), "آیلتس", "آزمونی"),
-    CategoryBookItem("ielts3", "IELTS Speaking Success", "مکالمه آیلتس", "🗣️", Color(0xFF15803D), Color(0xFF166534), "آیلتس", "آزمونی")
-)
-
-val toeflItems = listOf(
-    CategoryBookItem("tof1", "Official TOEFL iBT", "کتاب رسمی تافل", "🏛️", Color(0xFF7E22CE), Color(0xFF6B21A8), "تافل", "آزمونی"),
-    CategoryBookItem("tof2", "Barron's TOEFL iBT", "راهنمای بارونز", "📚", Color(0xFFB45309), Color(0xFF92400E), "تافل", "آزمونی")
-)
-
-val grammarItems = listOf(
-    CategoryBookItem("gram1", "Basic Grammar in Use", "گرامر پایه", "✍️", Color(0xFF2563EB), Color(0xFF1D4ED8), "گرامر", "آموزشی"),
-    CategoryBookItem("gram2", "English Grammar in Use", "سطح متوسط", "📖", Color(0xFF059669), Color(0xFF047857), "گرامر", "آموزشی"),
-    CategoryBookItem("gram3", "Advanced Grammar in Use", "سطح پیشرفته", "🎓", Color(0xFF7C3AED), Color(0xFF6D28D9), "گرامر", "آموزشی")
-)
-
-// TOPICS TAB SAMPLE ITEMS MATCHING SCREENSHOT 1 (عکس ۰۱)
-val animationTopicItems = listOf(
-    CategoryBookItem("anim1", "مورچه‌ای به نام زی 🐜", "Antz", "🐜", Color(0xFFB45309), Color(0xFF92400E), "انیمیشن", "۱ ساعت"),
-    CategoryBookItem("anim2", "پرندگان خشمگین 🐦", "Angry Birds", "😡", Color(0xFFDC2626), Color(0xFFB91C1C), "انیمیشن", "۱.۵ ساعت"),
-    CategoryBookItem("anim3", "دوزیشتان 🐸", "Amphibia", "🐸", Color(0xFF15803D), Color(0xFF166534), "انیمیشن", "۴۵ دقیقه")
-)
-
-val movieTopicItems = listOf(
-    CategoryBookItem("movt1", "بازی مرکب 🦑", "Squid Game", "🦑", Color(0xFF991B1B), Color(0xFF7F1D1D), "فیلم", "سریال"),
-    CategoryBookItem("movt2", "هیولایی فرا می‌خواند 👹", "A Monster Calls", "👹", Color(0xFF374151), Color(0xFF1F2937), "فیلم", "سینمایی"),
-    CategoryBookItem("movt3", "خانه پدر 🥊", "Daddy's Home", "🥊", Color(0xFF1E40AF), Color(0xFF1E3A8A), "فیلم", "کمدی")
-)
-
-val musicTopicItems = listOf(
-    CategoryBookItem("must1", "فرانک سیناترا 🎩", "Frank Sinatra", "🎩", Color(0xFF1F2937), Color(0xFF111827), "موسیقی", "آلبوم"),
-    CategoryBookItem("must2", "جیمز آرتور 🎸", "James Arthur", "🎸", Color(0xFF4B5563), Color(0xFF374151), "موسیقی", "تک‌آهنگ"),
-    CategoryBookItem("must3", "لئونارد کوهن 🎙️", "Leonard Cohen", "🎙️", Color(0xFF1E3A8A), Color(0xFF172554), "موسیقی", "کلاسیک")
-)
