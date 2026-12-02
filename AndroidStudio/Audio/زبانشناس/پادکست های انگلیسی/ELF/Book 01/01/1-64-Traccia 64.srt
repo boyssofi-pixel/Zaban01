@@ -1,0 +1,50 @@
+1
+00:00:00,249 --> 00:00:05,000
+19.2 can I help you?
+
+2
+00:00:05,549 --> 00:00:10,000
+Yes.
+How much of these bags here on the shelf?
+
+3
+00:00:10,750 --> 00:00:13,000
+They're 45 pounds.
+
+4
+00:00:13,001 --> 00:00:20,000
+Oh. That's expensive.
+How much of those bags behind the counter?
+
+5
+00:00:20,500 --> 00:00:23,000
+They're 23 pounds 50.
+
+6
+00:00:23,275 --> 00:00:27,000
+That's good. Can I have that one please?
+
+7
+00:00:27,700 --> 00:00:30,000
+Certainly. Anything else?
+
+8
+00:00:30,150 --> 00:00:33,000
+No. Thank you.
+
+9
+00:00:33,001 --> 00:00:36,000
+That's 23 pounds 50 then please.
+
+10
+00:00:36,001 --> 00:00:39,000
+Here you are. Thank you.
+
+11
+00:00:39,449 --> 00:00:42,000
+That's one pound 50 change.
+
+12
+00:00:42,050 --> 00:00:44,000
+Thank you.
+

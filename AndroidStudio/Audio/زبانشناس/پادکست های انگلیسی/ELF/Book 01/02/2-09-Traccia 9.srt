@@ -1,0 +1,92 @@
+1
+00:00:00,299 --> 00:00:04,000
+31.1 Our life.
+
+2
+00:00:05,399 --> 00:00:07,000
+What's your name?
+
+3
+00:00:07,249 --> 00:00:11,000
+My name's Pavel and
+my wife's name is Misha.
+
+4
+00:00:11,001 --> 00:00:13,000
+Where do you live?
+
+5
+00:00:13,300 --> 00:00:15,000
+We live in Prague.
+
+6
+00:00:15,750 --> 00:00:17,000
+Do you like Prague?
+
+7
+00:00:17,400 --> 00:00:20,000
+Oh yes, it's a great city.
+
+8
+00:00:20,925 --> 00:00:23,000
+Do you live in the city centre?
+
+9
+00:00:23,001 --> 00:00:27,000
+No, we don't.
+We live in a house in the suburbs.
+
+10
+00:00:27,100 --> 00:00:30,000
+Uh-huh. Where do you work?
+
+11
+00:00:30,001 --> 00:00:33,000
+We work in offices in the city.
+
+12
+00:00:33,001 --> 00:00:35,000
+Do you drive to work?
+
+13
+00:00:35,349 --> 00:00:40,000
+No, we don't.
+There's nowhere to park in the city centre.
+
+14
+00:00:40,001 --> 00:00:42,000
+So, we take the bus.
+
+15
+00:00:42,499 --> 00:00:45,000
+What do you do in your free time?
+
+16
+00:00:45,001 --> 00:00:47,000
+We go hang gliding.
+
+17
+00:00:47,001 --> 00:00:48,001
+Really?
+
+18
+00:00:48,424 --> 00:00:50,000
+Yes, it's great fun.
+
+19
+00:00:50,001 --> 00:00:53,000
+What other things do you do?
+
+20
+00:00:53,599 --> 00:00:58,000
+Well, we don't watch
+TV a lot, but we love films.
+
+21
+00:00:58,299 --> 00:01:01,000
+So, we go to the cinema every week.
+
+22
+00:01:01,124 --> 00:01:04,000
+What kind of films do you like?
+

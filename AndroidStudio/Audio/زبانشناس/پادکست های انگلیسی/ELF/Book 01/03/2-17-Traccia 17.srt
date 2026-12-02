@@ -1,0 +1,32 @@
+1
+00:00:01,000 --> 00:00:09,000
+I get up at 6 o'clock.
+
+2
+00:00:09,350 --> 00:00:14,000
+I have a shower.
+
+3
+00:00:14,950 --> 00:00:22,000
+I have breakfast at 6.15.
+
+4
+00:00:22,450 --> 00:00:28,000
+I read the newspaper.
+
+5
+00:00:28,800 --> 00:00:36,000
+5. I go to work at quarter to seven.
+
+6
+00:00:36,399 --> 00:00:43,000
+6. I start work at 8.30.
+
+7
+00:00:43,749 --> 00:00:50,000
+7. I finish work at five o'clock.
+
+8
+00:00:50,999 --> 00:00:58,000
+8. I go to bed at half past eleven.
+

@@ -1,0 +1,24 @@
+1
+00:00:00,249 --> 00:00:07,000
+When is your appointment?
+
+2
+00:00:07,999 --> 00:00:13,000
+It's at 1.30 on Friday.
+
+3
+00:00:13,600 --> 00:00:17,000
+What day is our meeting?
+
+4
+00:00:17,975 --> 00:00:21,000
+It's on Monday.
+
+5
+00:00:22,550 --> 00:00:26,000
+What time is your interview?
+
+6
+00:00:26,750 --> 00:00:31,000
+It's at 2 o'clock.
+
